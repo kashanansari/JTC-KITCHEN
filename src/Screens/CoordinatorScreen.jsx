@@ -55,6 +55,10 @@ const CoordinatorScreen = () => {
                   <p>Order Type</p>
                   <p>Dine In</p>
                 </div>
+                <div className="order-type">
+                  <p>Payment Type</p>
+                  <p>Card</p>
+                </div>
                 <div className="user-name">
                   <p>Name:</p>
                   <p>ABC USER</p>
@@ -120,70 +124,9 @@ const CoordinatorScreen = () => {
                   <p>Order Type</p>
                   <p>Dine In</p>
                 </div>
-                <div className="user-name">
-                  <p>Name:</p>
-                  <p>ABC USER</p>
-                </div>
-              </div>
-              <div className="product-container-main">
-                <div className="products">
-                  <h5>PRODUCTS:</h5>
-                  <div className="one">
-                    <p className="productName">
-                      Latte <span>x1</span>
-                    </p>
-                    <p className="status">Preparing</p>
-                  </div>
-                  <div className="addons">
-                    <div className="one-addons">
-                      <p>Small</p>
-                    </div>
-                    <div className="one-addons">
-                      <p>Medium</p>
-                    </div>
-                    <div className="one-addons">
-                      <p>Large</p>
-                    </div>
-                  </div>
-                  <div className="one">
-                    <p className="productName">
-                      Latte <span>x1</span>
-                    </p>
-                    <p className="status">Pending</p>
-                  </div>
-                  <div className="one">
-                    <p className="productName">
-                      Latte <span>x1</span>
-                    </p>
-                    <p className="status">Completed</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="status">
-                <DropdownButton
-                  id="dropdown-basic-button"
-                  title="Select"
-                  variant="secondary"
-                >
-                  <Dropdown.Item href="#/action-1">Pending</Dropdown.Item>
-                  <Dropdown.Item href="#/action-2">Preparing</Dropdown.Item>
-                  <Dropdown.Item href="#/action-3">Completed</Dropdown.Item>
-                </DropdownButton>
-              </div>
-            </div>
-          </div>
-          <div className="col-4 mb-4">
-            <div className="main-container">
-              {/* <h4>Item Status</h4> */}
-              <div className="customer-container">
-                <div className="order-ID">
-                  <p>Order ID:</p>
-                  <p># 1001</p>
-                </div>
                 <div className="order-type">
-                  <p>Order Type</p>
-                  <p>Dine In</p>
+                  <p>Payment Type</p>
+                  <p>Card</p>
                 </div>
                 <div className="user-name">
                   <p>Name:</p>
@@ -250,6 +193,10 @@ const CoordinatorScreen = () => {
                   <p>Order Type</p>
                   <p>Dine In</p>
                 </div>
+                <div className="order-type">
+                  <p>Payment Type</p>
+                  <p>Card</p>
+                </div>
                 <div className="user-name">
                   <p>Name:</p>
                   <p>ABC USER</p>
@@ -315,6 +262,10 @@ const CoordinatorScreen = () => {
                   <p>Order Type</p>
                   <p>Dine In</p>
                 </div>
+                <div className="order-type">
+                  <p>Payment Type</p>
+                  <p>Card</p>
+                </div>
                 <div className="user-name">
                   <p>Name:</p>
                   <p>ABC USER</p>
@@ -379,6 +330,79 @@ const CoordinatorScreen = () => {
                 <div className="order-type">
                   <p>Order Type</p>
                   <p>Dine In</p>
+                </div>
+                <div className="order-type">
+                  <p>Payment Type</p>
+                  <p>Card</p>
+                </div>
+                <div className="user-name">
+                  <p>Name:</p>
+                  <p>ABC USER</p>
+                </div>
+              </div>
+              <div className="product-container-main">
+                <div className="products">
+                  <h5>PRODUCTS:</h5>
+                  <div className="one">
+                    <p className="productName">
+                      Latte <span>x1</span>
+                    </p>
+                    <p className="status">Preparing</p>
+                  </div>
+                  <div className="addons">
+                    <div className="one-addons">
+                      <p>Small</p>
+                    </div>
+                    <div className="one-addons">
+                      <p>Medium</p>
+                    </div>
+                    <div className="one-addons">
+                      <p>Large</p>
+                    </div>
+                  </div>
+                  <div className="one">
+                    <p className="productName">
+                      Latte <span>x1</span>
+                    </p>
+                    <p className="status">Pending</p>
+                  </div>
+                  <div className="one">
+                    <p className="productName">
+                      Latte <span>x1</span>
+                    </p>
+                    <p className="status">Completed</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="status">
+                <DropdownButton
+                  id="dropdown-basic-button"
+                  title="Select"
+                  variant="secondary"
+                >
+                  <Dropdown.Item href="#/action-1">Pending</Dropdown.Item>
+                  <Dropdown.Item href="#/action-2">Preparing</Dropdown.Item>
+                  <Dropdown.Item href="#/action-3">Completed</Dropdown.Item>
+                </DropdownButton>
+              </div>
+            </div>
+          </div>
+          <div className="col-4 mb-4">
+            <div className="main-container">
+              {/* <h4>Item Status</h4> */}
+              <div className="customer-container">
+                <div className="order-ID">
+                  <p>Order ID:</p>
+                  <p># 1001</p>
+                </div>
+                <div className="order-type">
+                  <p>Order Type</p>
+                  <p>Dine In</p>
+                </div>
+                <div className="order-type">
+                  <p>Payment Type</p>
+                  <p>Card</p>
                 </div>
                 <div className="user-name">
                   <p>Name:</p>
