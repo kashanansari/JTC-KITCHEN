@@ -38,7 +38,7 @@ const Login = () => {
         dispatch(setUser(user?.data));
         dispatch(setStation(user?.data?.user?.station));
         toast.success(user?.message, { id: 1 });
-        // localStorage.setItem("token", user?.token);
+        localStorage.setItem("token", user?.token);
         if (user?.data?.user?.type === "Station") {
           navigate("/station");
         } else {

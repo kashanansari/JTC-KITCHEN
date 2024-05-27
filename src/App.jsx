@@ -15,13 +15,13 @@ function App() {
         <Route path="/" element={<Login />} />
         <Route path="/*" element={<Login />} />
 
-        <Route
+        {/* <Route
           element={
             <ProtectedRoute allowedRoles={["Station"]} redirectTo="/station" />
           }
-        >
+        > */}
           <Route path="/station" element={<StationScreen />} />
-        </Route>
+        {/* </Route> */}
 
         <Route
           element={

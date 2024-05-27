@@ -4,18 +4,19 @@ import { startTransition } from "react";
 
 const initialState = {
   loading: false,
-  startTransition: [],
+  // startTransition: [],
   // productDetails: {},
   // cart: null,
   // error: null,
+  station: [],
 };
 
 const stationSlice = createSlice({
-  name: "store",
+  name: "station",
   initialState: initialState,
   reducers: {
     setStation: (state, action) => {
-      state.store = action.payload;
+      state.station = action.payload;
     },
     // setCart: (state, action) => {
     //   state.cart = action.payload;
@@ -33,15 +34,21 @@ const stationSlice = createSlice({
       .addCase(reduxApis.getAllProductWithCategory.pending, (state) => {
         state.loading = true;
       })
-      .addCase(reduxApis.getAllProductWithCategory.fulfilled, (state, action) => {
-        state.loading = false;
-        // console.log(action?.payload?.data?.data , "REDUX PRODUCT DATA")
-        state.product = action?.payload?.data?.data;
-      })
-      .addCase(reduxApis.getAllProductWithCategory.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      });
+      .addCase(
+        reduxApis.getAllProductWithCategory.fulfilled,
+        (state, action) => {
+          state.loading = false;
+          // console.log(action?.payload?.data?.data , "REDUX PRODUCT DATA")
+          state.product = action?.payload?.data?.data;
+        }
+      )
+      .addCase(
+        reduxApis.getAllProductWithCategory.rejected,
+        (state, action) => {
+          state.loading = false;
+          state.error = action.payload;
+        }
+      );
 
     // Handles the asynchronous action reduxApis.getOneStore
     builder
@@ -58,6 +65,6 @@ const stationSlice = createSlice({
       });
   },
 });
-export const { setStation} = stationSlice.actions;
+export const { setStation } = stationSlice.actions;
 
 export default stationSlice.reducer;
