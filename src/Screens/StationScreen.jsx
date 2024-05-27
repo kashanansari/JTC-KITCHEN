@@ -57,6 +57,21 @@ const StationScreen = () => {
                     <p className="productName">
                       Latte <span>x1</span>
                     </p>
+                    <div className="status">
+                      <DropdownButton
+                        id="dropdown-basic-button"
+                        title="Select"
+                        variant="secondary"
+                      >
+                        <Dropdown.Item href="#/action-1">Pending</Dropdown.Item>
+                        <Dropdown.Item href="#/action-2">
+                          Preparing
+                        </Dropdown.Item>
+                        <Dropdown.Item href="#/action-3">
+                          Completed
+                        </Dropdown.Item>
+                      </DropdownButton>
+                    </div>
                   </div>
                   <div className="addons">
                     <div className="one-addons">

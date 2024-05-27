@@ -614,3 +614,18 @@
   animation: blink 1s infinite;
 }
 /* STATION SCREEN END */
+
+.no-order-found{
+  text-align: center;
+  color: #3e3e3e;
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 0;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 20px;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

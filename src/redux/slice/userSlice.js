@@ -6,15 +6,15 @@ const userSlice = createSlice({
     loading: false,
     user: null,
     error: null,
-    email_for_verification: null,
+    // email_for_verification: null,
   },
   reducers: {
     setUser: (state, action) => {
       state.user = action.payload;
     },
-    setEmail: (state, action) => {
-      state.email_for_verification = action.payload;
-    },
+    // setEmail: (state, action) => {
+    //   state.email_for_verification = action.payload;
+    // },
     logout: (state, action) => {
       state.user = null;
     },

@@ -1,30 +1,31 @@
 import { createSlice } from "@reduxjs/toolkit";
 import reduxApis from "../api";
+import { startTransition } from "react";
 
 const initialState = {
   loading: false,
-  product: [],
-  productDetails: {},
-  cart: null,
-  error: null,
+  startTransition: [],
+  // productDetails: {},
+  // cart: null,
+  // error: null,
 };
 
-const productSlice = createSlice({
+const stationSlice = createSlice({
   name: "store",
   initialState: initialState,
   reducers: {
-    setProducts: (state, action) => {
+    setStation: (state, action) => {
       state.store = action.payload;
     },
-    setCart: (state, action) => {
-      state.cart = action.payload;
-    },
-    clearCart: (state, action) => {
-      state.cart = null;
-    },
-    setProductsDetails: (state, action) => {
-      state.productDetails = action.payload;
-    },
+    // setCart: (state, action) => {
+    //   state.cart = action.payload;
+    // },
+    // clearCart: (state, action) => {
+    //   state.cart = null;
+    // },
+    // setProductsDetails: (state, action) => {
+    //   state.productDetails = action.payload;
+    // },
   }, // You can add any synchronous actions here if needed
   extraReducers: (builder) => {
     // Handles the asynchronous action reduxApis.getAllStore
@@ -57,6 +58,6 @@ const productSlice = createSlice({
       });
   },
 });
-export const { setProducts,setProductsDetails ,setCart ,clearCart} = productSlice.actions;
+export const { setStation} = stationSlice.actions;
 
-export default productSlice.reducer;
+export default stationSlice.reducer;

@@ -1,9 +1,17 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Dropdown from "react-bootstrap/Dropdown";
 import DropdownButton from "react-bootstrap/DropdownButton";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const CoordinatorScreen = () => {
   const [activeFilterBtn, setActiveFilterBtn] = useState("pending");
+  const location = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (location.pathname === "/coordinator") {
+      navigate("/coordinator");
+    }
+  }, [location.pathname]);
   return (
     <>
       <div className="header">
