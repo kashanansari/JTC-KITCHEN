@@ -43,6 +43,12 @@ const createBackendServer = (baseURL) => {
     api.post("kitchen/accounts-employees/login", body);
 
   const getCustomerData = (id) => api.get(`kitchen/customer-orders`);
+  const getStationData = (search = "all") =>
+    api.get(`kitchen/station-orders?search=${search}`);
+  const getCoordinatorData = (search = "all") =>
+    api.get(`kitchen/coordinator-orders?search=${search}`);
+
+  const authLogout = async (body) => api.post("logout", body);
 
   /*==========    GET REQUESTS  JTC ==========*/
 
@@ -64,13 +70,15 @@ const createBackendServer = (baseURL) => {
     getStoreDetails,
 
     authLogin,
-
+    getStationData,
+    getCoordinatorData,
     getProfile,
 
     generateUserReferral,
 
     getAllProductWithCategory,
     getCustomerData,
+    authLogout,
   };
 };
 

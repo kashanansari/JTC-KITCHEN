@@ -16,6 +16,7 @@ const userSlice = createSlice({
     //   state.email_for_verification = action.payload;
     // },
     logout: (state, action) => {
+      // console.log("statee", state);
       state.user = null;
     },
   },

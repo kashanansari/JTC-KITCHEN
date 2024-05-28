@@ -432,6 +432,7 @@
   font-family: "Poppins", sans-serif;
   letter-spacing: 0;
   font-size: 16px;
+  max-width: 200px;
 }
 #station .main-container .product-container-main .products .status {
   color: #3e3e3e;
@@ -463,9 +464,11 @@
 #station .main-container .product-container-main .products .one {
   display: flex;
   justify-content: space-between;
+  margin-bottom: 12px;
 }
 #station .main-container .product-container-main .products span {
   font-size: 14px;
+  font-weight: bold;
 }
 
 /* #station .main-container .product-container-main .products span{

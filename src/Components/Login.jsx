@@ -12,13 +12,13 @@ import { setStation } from "../redux/slice/stationSlice";
 
 const Login = () => {
   let { user } = useSelector((store) => store.user);
-  console.log("user store", user);
+  // console.log("user store", user);
   const [pass, setPass] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (user && user?.user?.type === "station") {
+    if (user && user?.user?.type === "Station") {
       navigate("/station");
     } else if (user && user?.user?.type === "Coordinator") {
       navigate("/coordinator");
@@ -36,9 +36,9 @@ const Login = () => {
       console.log("DATA-USER-Login:", user);
       if (status === 200) {
         dispatch(setUser(user?.data));
-        dispatch(setStation(user?.data?.user?.station));
+        // dispatch(setStation(user?.data?.user?.station));
         toast.success(user?.message, { id: 1 });
-        localStorage.setItem("token", user?.token);
+        localStorage.setItem("token", user?.data?.token);
         if (user?.data?.user?.type === "Station") {
           navigate("/station");
         } else {
@@ -50,13 +50,10 @@ const Login = () => {
   // LOGIN INTEGRATION END
 
   const handleSubmit = async (values) => {
-    console.log("VALUES:", values);
+    // console.log("VALUES:", values);
     mutate(values);
   };
-  console.log(
-    "import.meta.env.REACT_APP_SERVER_URL",
-    import.meta.env.REACT_APP_SERVER_URL
-  );
+
   return (
     <React.Fragment>
       <Formik

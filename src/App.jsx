@@ -23,16 +23,16 @@ function App() {
           <Route path="/station" element={<StationScreen />} />
         {/* </Route> */}
 
-        <Route
+        {/* <Route
           element={
             <ProtectedRoute
               allowedRoles={["Coordinator"]}
               redirectTo="/coordinator"
             />
           }
-        >
+        > */}
           <Route path="/coordinator" element={<CoordinatorScreen />} />
-        </Route>
+        {/* </Route> */}
 
         {/* <Route element={<ProtectedRoute />}> */}
         {/* <Route path="/station" element={<StationScreen />} />
