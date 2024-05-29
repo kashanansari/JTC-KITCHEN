@@ -1,35 +1,48 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import { LoginValidationSchema } from "../Helper/ValidationSchema";
-import { FaRegEyeSlash,FaRegEye  } from "react-icons/fa6";
-import { Link } from "react-router-dom";
+import { FaRegEyeSlash, FaRegEye } from "react-icons/fa6";
+import { Link, useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import apis from "../services";
 import toast from "react-hot-toast";
-import { useDispatch } from "react-redux";
-
+import { useDispatch, useSelector } from "react-redux";
+import { setUser } from "../redux/slice/userSlice";
+import { setStation } from "../redux/slice/stationSlice";
 
 const Login = () => {
+  let { user } = useSelector((store) => store.user);
+  // console.log("user store", user);
   const [pass, setPass] = useState(false);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (user && user?.user?.type === "Station") {
+      navigate("/station");
+    } else if (user && user?.user?.type === "Coordinator") {
+      navigate("/coordinator");
+    }
+  }, [user]);
+
   // LOGIN INTEGRATION
   const { mutate, isPending } = useMutation({
     mutationFn: apis.authLogin,
     onError: function ({ message }) {
       console.log("MESAAGE", message);
       toast.error(message, { id: 1 });
-      if (message == "Please Verify Your Account!") {
-        setShowVerifyOTP(true);
-      }
     },
     onSuccess: ({ data: user, status }) => {
-      // console.log("DATA-USER-Login:", user);
+      console.log("DATA-USER-Login:", user);
       if (status === 200) {
-        if (user?.data?.email_verified_at) {
-          dispatch(setUser(user?.data));
-          toast.success(user?.message, { id: 1 });
-          localStorage.setItem("token", user?.token);
-          navigate("/");
+        dispatch(setUser(user?.data));
+        // dispatch(setStation(user?.data?.user?.station));
+        toast.success(user?.message, { id: 1 });
+        localStorage.setItem("token", user?.data?.token);
+        if (user?.data?.user?.type === "Station") {
+          navigate("/station");
+        } else {
+          navigate("/coordinator");
         }
       }
     },
@@ -37,13 +50,10 @@ const Login = () => {
   // LOGIN INTEGRATION END
 
   const handleSubmit = async (values) => {
-    console.log("VALUES:", values);
+    // console.log("VALUES:", values);
     mutate(values);
   };
-  console.log(
-    "import.meta.env.REACT_APP_SERVER_URL",
-    import.meta.env.REACT_APP_SERVER_URL
-  );
+
   return (
     <React.Fragment>
       <Formik

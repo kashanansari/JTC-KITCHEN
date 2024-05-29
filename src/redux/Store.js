@@ -1,13 +1,13 @@
 import { configureStore } from "@reduxjs/toolkit";
 import userReducers from "./slice/userSlice";
-import productReducer from './slice/productSlice';
+import stationSlice from "./slice/stationSlice";
 import { persistReducer } from "redux-persist";
 import { combineReducers } from "redux";
-import storage from 'redux-persist/lib/storage'
+import storage from "redux-persist/lib/storage";
 
 const reducers = combineReducers({
   user: userReducers,
-  product: productReducer,
+  station: stationSlice,
 });
 const persistConfig = {
   key: "user",
