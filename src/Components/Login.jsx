@@ -9,6 +9,7 @@ import toast from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
 import { setUser } from "../redux/slice/userSlice";
 import { setStation } from "../redux/slice/stationSlice";
+import { setCoordinator } from "../redux/slice/CoordinatorSlice";
 
 const Login = () => {
   let { user } = useSelector((store) => store.user);
@@ -36,12 +37,14 @@ const Login = () => {
       console.log("DATA-USER-Login:", user);
       if (status === 200) {
         dispatch(setUser(user?.data));
-        // dispatch(setStation(user?.data?.user?.station));
         toast.success(user?.message, { id: 1 });
         localStorage.setItem("token", user?.data?.token);
         if (user?.data?.user?.type === "Station") {
           navigate("/station");
+          dispatch(setStation(user?.data?.user?.station));
         } else {
+          console.log("user?.data?.user?.store",user?.data?.user?.store)
+          dispatch(setCoordinator(user?.data?.user?.store));
           navigate("/coordinator");
         }
       }
