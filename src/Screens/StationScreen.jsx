@@ -1,49 +1,59 @@
 import React, { useState, useEffect } from "react";
-import Dropdown from "react-bootstrap/Dropdown";
-import DropdownButton from "react-bootstrap/DropdownButton";
 import { logout } from "../redux/slice/userSlice";
 import apis from "../services";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import DropDownStatus from "../Components/DropDownStatus";
-import UseDebounce from "../Components/useDebounce";
+import reduxApis from "../redux/api";
+import { messaging } from "../firebase";
+import { getMessaging, getToken } from "firebase/messaging";
+import { setStation } from "../redux/slice/stationSlice";
 
 const StationScreen = () => {
   const [activeFilterBtn, setActiveFilterBtn] = useState("pending");
   const [search, setSearch] = useState("all");
-
   let { user } = useSelector((store) => store.user.user);
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const { station, loading } = useSelector((store) => store.station);
+  console.log("STATION THROUGH REDUX API DATA", station);
+  // console.log("loadingloadingloading",loading)
 
-  const {
-    isLoading,
-    error,
-    refetch,
-    data: getStationData,
-  } = useQuery({
-    queryKey: ["getStationData"],
-    queryFn: () => apis.getStationData(search),
-    onError: (error) => {
-      console.error("Error geting station data:", error);
-    },
-  });
-  console.log("getStationData", getStationData);
-
-  const handleSearch = (event) => {
-    setSearch(event.target.value);
+  const fetchStationData = () => {
+    dispatch(reduxApis.getStationData(search));
   };
+  useEffect(() => {
+    fetchStationData();
+  }, []);
 
   useEffect(() => {
     const timerId = setTimeout(() => {
-      refetch();
+      fetchStationData();
     }, 1000);
     return () => {
       clearTimeout(timerId);
     };
-  }, [search, refetch]);
-  // console.log("searchsearch", search);
+  }, [search]);
+  console.log("searchsearch", search);
+
+  // const {
+  //   isLoading,
+  //   error,
+  //   refetch,
+  //   data: getStationData,
+  // } = useQuery({
+  //   queryKey: ["getStationData"],
+  //   queryFn: () => apis.getStationData(search),
+  //   onError: (error) => {
+  //     console.error("Error geting station data:", error);
+  //   },
+  // });
+  // console.log("getStationData", getStationData);
+
+  const handleSearch = (event) => {
+    setSearch(event.target.value);
+  };
 
   const logoutHandler = async () => {
     await apis.authLogout({ user_id: user?.id });
@@ -51,10 +61,61 @@ const StationScreen = () => {
     navigate("/login");
   };
 
+  const { mutate, isPending } = useMutation({
+    mutationFn: apis.orderStatusStation,
+    onError: function ({ message }) {
+      toast.error(message);
+    },
+    onSuccess: ({ data: statusStation, status }) => {
+      console.log("statusStationstatusStation:", statusStation);
+      if (status === 200) {
+        dispatch(setStation(statusStation?.data));
+      }
+    },
+  });
+
   const getOrderID = (orderID, status) => {
     console.log("ORDERID, STATUS", orderID, status);
+    mutate({
+      order_id: orderID,
+      status: status,
+    });
   };
 
+  const { mutate: mutateUpdateProfile } = useMutation({
+    mutationFn: apis.updateProfile,
+    onError: function ({ message }) {},
+    onSuccess: ({ data, status }) => {
+      console.log("UPDATE PROFILE:", data);
+      dispatch(setUser(data?.data));
+    },
+  });
+
+  const fetchToken = async () => {
+    return getToken(messaging, {
+      vapidKey:
+        "BEi5L-bkWNbgKBKL3KBiymjzMl1q_rIzhKpl2IhRI8nwE5SMFH2kmx1fXgPSbopXuEZi-7Z804u3s33FVO9EyTY",
+    })
+      .then(async (currentToken) => {
+        console.log("currentTokencurrentToken", currentToken);
+        if (currentToken) {
+          if (user) {
+            mutateUpdateProfile({ firebase_web_token: currentToken });
+          }
+        }
+      })
+      .catch((err) => {
+        console.log("An error occurred while retrieving token. ", err);
+      });
+  };
+
+  useEffect(() => {
+    (async () => {
+      if (user) {
+        await fetchToken();
+      }
+    })();
+  }, []);
   return (
     <>
       <div className="header">
@@ -62,58 +123,151 @@ const StationScreen = () => {
         <button onClick={logoutHandler}>Logout</button>
       </div>
 
-      {isLoading ? (
+      {/* {loading ? (
         <>
           <div className="loaderWrapper-cart">
             <div className="loader">LOADER</div>
           </div>
         </>
-      ) : (
-        <>
-          <div className="container mt-2 mb-5" id="station">
-            <div className="container-search-filter">
-              <div className="search-con">
-                <input
-                  type="search"
-                  placeholder="Search"
-                  onChange={handleSearch}
-                />
-              </div>
-              <div className="filter-status-container">
-                <button
-                  className={`pending ${
-                    activeFilterBtn === "pending" ? "active-filter" : ""
-                  }`}
-                  onClick={() => setActiveFilterBtn("pending")}
-                >
-                  Pending ( {getStationData?.data?.data?.pending?.count} )
-                </button>
-                <button
-                  className={`preparing ${
-                    activeFilterBtn === "preparing" ? "active-filter" : ""
-                  }`}
-                  onClick={() => setActiveFilterBtn("preparing")}
-                >
-                  Preparing ( {getStationData?.data?.data?.preparing?.count} )
-                </button>
-                <button
-                  className={`complete ${
-                    activeFilterBtn === "completed" ? "active-filter" : ""
-                  }`}
-                  onClick={() => setActiveFilterBtn("completed")}
-                >
-                  Completed ( {getStationData?.data?.data?.completed?.count} )
-                </button>
-              </div>
+      ) : ( */}
+      <>
+        <div className="container mt-2 mb-5" id="station">
+          <div className="container-search-filter">
+            <div className="search-con">
+              <input
+                type="search"
+                placeholder="Search"
+                onChange={handleSearch}
+                // defaultValue={search}
+              />
             </div>
-            <div className="row">
-              {activeFilterBtn === "pending" && (
-                <>
-                  {getStationData?.data?.data?.pending?.orders.length > 0 ? (
-                    getStationData?.data?.data?.pending?.orders.map(
-                      (pending, index) => {
+            <div className="filter-status-container">
+              <button
+                className={`pending ${
+                  activeFilterBtn === "pending" ? "active-filter" : ""
+                }`}
+                onClick={() => setActiveFilterBtn("pending")}
+              >
+                Pending ( {station?.pending?.count} )
+              </button>
+              <button
+                className={`preparing ${
+                  activeFilterBtn === "preparing" ? "active-filter" : ""
+                }`}
+                onClick={() => setActiveFilterBtn("preparing")}
+              >
+                Preparing ( {station?.preparing?.count} )
+              </button>
+              <button
+                className={`complete ${
+                  activeFilterBtn === "completed" ? "active-filter" : ""
+                }`}
+                onClick={() => setActiveFilterBtn("completed")}
+              >
+                Completed ( {station.completed?.count} )
+              </button>
+            </div>
+          </div>
+
+          {loading ? (
+            <>
+              <div className="loaderWrapper-cart">
+                <div className="loader">LOADER</div>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="row">
+                {activeFilterBtn === "pending" && (
+                  <>
+                    {station?.pending?.orders.length > 0 ? (
+                      station?.pending?.orders.map((pending, index) => {
                         return (
                           <React.Fragment>
+                            {/* {console.log("pendingpending", pending)} */}
+                            <div className="col-4 mb-4">
+                              <div className="main-container">
+                                <div className="product-container-main">
+                                  <div className="orderID-con">
+                                    <p>Order ID</p>
+                                    <p>#{pending?.id}</p>
+                                  </div>
+                                  <h5 className="product-head">PRODUCTS:</h5>
+                                  {pending?.sale_items?.map((order, index) => {
+                                    return (
+                                      <>
+                                        {console.log("ordersorders", order)}
+                                        <div className="products">
+                                          <div className="one">
+                                            <p className="productName">
+                                              {order?.product?.name}{" "}
+                                              <span>(x{order?.quantity})</span>
+                                            </p>
+                                            {/* <p className="status">
+                                            {pending?.status == 0
+                                              ? "(Pending)"
+                                              : pending?.status == 2
+                                              ? "(Preparing)"
+                                              : "(Completed)"}
+                                          </p> */}
+                                            <DropDownStatus
+                                              getOrderID={getOrderID}
+                                              orderId={order?.id}
+                                              defaultValue={
+                                                pending?.status == 0
+                                                  ? "Pending"
+                                                  : pending?.status == 2
+                                                  ? "Preparing"
+                                                  : "Completed"
+                                              }
+                                              id={
+                                                pending?.status == 0
+                                                  ? 0
+                                                  : pending?.status == 2
+                                                  ? 2
+                                                  : 4
+                                              }
+                                            />
+                                          </div>
+                                          {order?.sale_item_addons?.map(
+                                            (addons, index) => {
+                                              return (
+                                                <>
+                                                  {/* {
+                                                  console.log("addons",addons)
+                                                } */}
+                                                  <div className="addons">
+                                                    <div className="one-addons">
+                                                      <p>{addons?.value}</p>
+                                                    </div>
+                                                  </div>
+                                                </>
+                                              );
+                                            }
+                                          )}
+                                        </div>
+                                      </>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            </div>
+                          </React.Fragment>
+                        );
+                      })
+                    ) : (
+                      <p className="no-order-found">
+                        No orders are currently on pending.
+                      </p>
+                    )}
+                  </>
+                )}
+                {activeFilterBtn === "preparing" && (
+                  <>
+                    {station?.preparing?.orders.length > 0 ? (
+                      station?.preparing?.orders.map((pending, index) => {
+                        return (
+                          <React.Fragment key={index}>
                             {console.log("pendingpending", pending)}
                             <div className="col-4 mb-4">
                               <div className="main-container">
@@ -125,13 +279,20 @@ const StationScreen = () => {
                                   {pending?.sale_items?.map((order, index) => {
                                     return (
                                       <>
-                                        {console.log("ordersorders", order)}
+                                        {/* {console.log("ordersorders", order)} */}
                                         <div className="products">
                                           <h5>PRODUCTS:</h5>
                                           <div className="one">
                                             <p className="productName">
                                               {order?.product?.name}{" "}
-                                              <span>(x{order?.quantity})</span>
+                                              <span>x{order?.quantity}</span>
+                                            </p>
+                                            <p className="status">
+                                              {pending?.status == 0
+                                                ? "(Pending)"
+                                                : pending?.status == 2
+                                                ? "(Preparing)"
+                                                : "(Completed)"}
                                             </p>
                                             <DropDownStatus
                                               getOrderID={getOrderID}
@@ -144,13 +305,7 @@ const StationScreen = () => {
                                                 <>
                                                   <div className="addons">
                                                     <div className="one-addons">
-                                                      <p>Small</p>
-                                                    </div>
-                                                    <div className="one-addons">
-                                                      <p>Medium</p>
-                                                    </div>
-                                                    <div className="one-addons">
-                                                      <p>Large</p>
+                                                      <p>{addons?.value}</p>
                                                     </div>
                                                   </div>
                                                 </>
@@ -166,23 +321,21 @@ const StationScreen = () => {
                             </div>
                           </React.Fragment>
                         );
-                      }
-                    )
-                  ) : (
-                    <p className="no-order-found">
-                      No orders are currently on pending.
-                    </p>
-                  )}
-                </>
-              )}
-              {activeFilterBtn === "preparing" && (
-                <>
-                  {getStationData?.data?.data?.preparing?.orders.length > 0 ? (
-                    getStationData?.data?.data?.preparing?.orders.map(
-                      (pending, index) => {
+                      })
+                    ) : (
+                      <p className="no-order-found">
+                        No orders are currently being prepared.
+                      </p>
+                    )}
+                  </>
+                )}
+                {activeFilterBtn === "completed" && (
+                  <>
+                    {station?.completed?.orders.length > 0 ? (
+                      station?.completed?.orders.map((pending, index) => {
                         return (
                           <React.Fragment key={index}>
-                            {/* {console.log("pendingpending", pending)} */}
+                            {console.log("pendingpending", pending)}
                             <div className="col-4 mb-4">
                               <div className="main-container">
                                 <div className="product-container-main">
@@ -193,7 +346,7 @@ const StationScreen = () => {
                                   {pending?.sale_items?.map((order, index) => {
                                     return (
                                       <>
-                                        {/* {console.log("ordersorders", order)} */}
+                                        {console.log("ordersorders", order[1])}
                                         <div className="products">
                                           <h5>PRODUCTS:</h5>
                                           <div className="one">
@@ -201,10 +354,17 @@ const StationScreen = () => {
                                               {order?.product?.name}{" "}
                                               <span>x{order?.quantity}</span>
                                             </p>
-                                            <DropDownStatus
-                                              getOrderID={getOrderID}
-                                              orderId={order?.id}
-                                            />
+                                            <p className="status">
+                                              {pending?.status == 0
+                                                ? "(Pending)"
+                                                : pending?.status == 2
+                                                ? "(Preparing)"
+                                                : "(Completed)"}
+                                            </p>
+                                            {/* <DropDownStatus
+                                            getOrderID={getOrderID}
+                                            orderId={order?.id}
+                                          /> */}
                                           </div>
                                           {order?.sale_item_addons?.map(
                                             (addons, index) => {
@@ -212,13 +372,7 @@ const StationScreen = () => {
                                                 <>
                                                   <div className="addons">
                                                     <div className="one-addons">
-                                                      <p>Small</p>
-                                                    </div>
-                                                    <div className="one-addons">
-                                                      <p>Medium</p>
-                                                    </div>
-                                                    <div className="one-addons">
-                                                      <p>Large</p>
+                                                      <p>{addons?.value}</p>
                                                     </div>
                                                   </div>
                                                 </>
@@ -234,87 +388,20 @@ const StationScreen = () => {
                             </div>
                           </React.Fragment>
                         );
-                      }
-                    )
-                  ) : (
-                    <p className="no-order-found">
-                      No orders are currently being prepared.
-                    </p>
-                  )}
-                </>
-              )}
-              {activeFilterBtn === "completed" && (
-                <>
-                  {getStationData?.data?.data?.completed?.orders.length > 0 ? (
-                    getStationData?.data?.data?.completed?.orders.map(
-                      (pending, index) => {
-                        return (
-                          <React.Fragment key={index}>
-                            {/* {console.log("pendingpending", pending)} */}
-                            <div className="col-4 mb-4">
-                              <div className="main-container">
-                                <div className="product-container-main">
-                                  <div className="orderID-con">
-                                    <p>Order ID</p>
-                                    <p>#{pending?.id}</p>
-                                  </div>
-                                  {pending?.sale_items?.map((order, index) => {
-                                    return (
-                                      <>
-                                        {/* {console.log("ordersorders", order)} */}
-                                        <div className="products">
-                                          <h5>PRODUCTS:</h5>
-                                          <div className="one">
-                                            <p className="productName">
-                                              {order?.product?.name}{" "}
-                                              <span>x{order?.quantity}</span>
-                                            </p>
-                                            <DropDownStatus
-                                              getOrderID={getOrderID}
-                                              orderId={order?.id}
-                                            />
-                                          </div>
-                                          {order?.sale_item_addons?.map(
-                                            (addons, index) => {
-                                              return (
-                                                <>
-                                                  <div className="addons">
-                                                    <div className="one-addons">
-                                                      <p>Small</p>
-                                                    </div>
-                                                    <div className="one-addons">
-                                                      <p>Medium</p>
-                                                    </div>
-                                                    <div className="one-addons">
-                                                      <p>Large</p>
-                                                    </div>
-                                                  </div>
-                                                </>
-                                              );
-                                            }
-                                          )}
-                                        </div>
-                                      </>
-                                    );
-                                  })}
-                                </div>
-                              </div>
-                            </div>
-                          </React.Fragment>
-                        );
-                      }
-                    )
-                  ) : (
-                    <p className="no-order-found">
-                      No orders have been completed yet
-                    </p>
-                  )}
-                </>
-              )}
-            </div>
-          </div>
-        </>
-      )}
+                      })
+                    ) : (
+                      <p className="no-order-found">
+                        No orders have been completed yet
+                      </p>
+                    )}
+                  </>
+                )}
+              </div>
+            </>
+          )}
+        </div>
+      </>
+      {/* )} */}
     </>
   );
 };

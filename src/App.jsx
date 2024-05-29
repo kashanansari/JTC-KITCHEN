@@ -7,7 +7,14 @@ import {
   CoordinatorScreen,
   CustomerScreen,
 } from "./Screens/index";
+import { onMessage } from "firebase/messaging";
+import { messaging } from "./firebase";
+
+
 function App() {
+  onMessage(messaging, async (payload) => {
+    console.log("Message received. ", payload);
+  });
   return (
     <>
       <Routes>
@@ -20,7 +27,7 @@ function App() {
             <ProtectedRoute allowedRoles={["Station"]} redirectTo="/station" />
           }
         > */}
-          <Route path="/station" element={<StationScreen />} />
+        <Route path="/station" element={<StationScreen />} />
         {/* </Route> */}
 
         {/* <Route
@@ -31,7 +38,7 @@ function App() {
             />
           }
         > */}
-          <Route path="/coordinator" element={<CoordinatorScreen />} />
+        <Route path="/coordinator" element={<CoordinatorScreen />} />
         {/* </Route> */}
 
         {/* <Route element={<ProtectedRoute />}> */}

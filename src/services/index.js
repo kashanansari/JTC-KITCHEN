@@ -42,11 +42,19 @@ const createBackendServer = (baseURL) => {
   const authLogin = async (body) =>
     api.post("kitchen/accounts-employees/login", body);
 
+  const orderStatusStation = async (body) =>
+    api.post("kitchen/change-order-status-station", body);
+  const orderStatusStore = async (body) =>
+    api.post("kitchen/change-order-status-store", body);
+
   const getCustomerData = (id) => api.get(`kitchen/customer-orders`);
   const getStationData = (search = "all") =>
     api.get(`kitchen/station-orders?search=${search}`);
   const getCoordinatorData = (search = "all") =>
     api.get(`kitchen/coordinator-orders?search=${search}`);
+
+  const updateProfile = async (body) =>
+    api.post("ecommerceProfile/updateProfileEcom", body);
 
   const authLogout = async (body) => api.post("logout", body);
 
@@ -79,6 +87,9 @@ const createBackendServer = (baseURL) => {
     getAllProductWithCategory,
     getCustomerData,
     authLogout,
+    orderStatusStation,
+    orderStatusStore,
+    updateProfile
   };
 };
 
