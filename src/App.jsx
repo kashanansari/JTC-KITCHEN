@@ -9,12 +9,29 @@ import {
 } from "./Screens/index";
 import { onMessage } from "firebase/messaging";
 import { messaging } from "./firebase";
-
+import React, { useEffect } from 'react';
+import pusher from './pusherService';
 
 function App() {
   onMessage(messaging, async (payload) => {
     console.log("Message received.", payload);
   });
+
+  useEffect(() => {
+    // Subscribe to the channel
+    const channel = pusher.subscribe('order');
+
+    // Bind to the event
+    channel.bind('order', (data) => {
+      console.log('Order notification received:', data);
+    });
+
+    // Cleanup the subscription on component unmount
+    return () => {
+      channel.unbind_all();
+      channel.unsubscribe();
+    };
+  }, []);
   return (
     <>
       <Routes>
