@@ -9,6 +9,7 @@ const initialState = {
   // cart: null,
   // error: null,
   customer: [],
+  newOrder : [],
 };
 
 const customerSlice = createSlice({
@@ -18,6 +19,9 @@ const customerSlice = createSlice({
     setCustomer: (state, action) => {
       state.customer = action.payload;
     },
+    setNewOrder :(state,action) =>{
+      state.newOrder = action.payload;
+    }
 
   }, // You can add any synchronous actions here if needed
   extraReducers: (builder) => {
@@ -61,6 +65,6 @@ const customerSlice = createSlice({
     //   });
   },
 });
-export const { setCustomer } = customerSlice.actions;
+export const { setCustomer,setNewOrder } = customerSlice.actions;
 
 export default customerSlice.reducer;

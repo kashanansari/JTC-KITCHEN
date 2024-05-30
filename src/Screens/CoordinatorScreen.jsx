@@ -15,7 +15,7 @@ const CoordinatorScreen = () => {
   const [activeFilterBtn, setActiveFilterBtn] = useState("pending");
   const [search, setSearch] = useState("all");
 
-  let { user } = useSelector((store) => store.user.user);
+  let { user } = useSelector((store) => store.user);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { coordinator, loading } = useSelector((store) => store.coordinator);

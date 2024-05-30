@@ -8,11 +8,13 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 const CustomerScreen = () => {
-  let { user } = useSelector((store) => store.user.user);
+  let { user } = useSelector((store) => store.user);
+
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { customer, loading } = useSelector((store) => store.customer);
+  const { customer, loading ,newOrder} = useSelector((store) => store.customer);
   console.log("GET CUSTOMER DATA THROUGH REDUX API ", customer);
+  console.log("newOrdernewOrder",newOrder)
 
   const fetchCustomerData = () => {
     dispatch(reduxApis.getCustomerData());

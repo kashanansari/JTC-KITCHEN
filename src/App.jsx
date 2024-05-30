@@ -9,35 +9,37 @@ import {
 } from "./Screens/index";
 import { onMessage } from "firebase/messaging";
 import { messaging } from "./firebase";
-import React, { useEffect } from 'react';
-import pusher from './pusherService';
+import React, { useEffect } from "react";
+import pusher from "./pusherService";
 import reduxApis from "./redux/api";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { setNewOrder } from "./redux/slice/CustomerSlice";
 
 function App() {
-
-  
   const dispatch = useDispatch();
+  let { user } = useSelector((store) => store?.user);
+  const { newOrder} = useSelector((store) => store.customer);
+
+  console.log("useruseruser", user);
   useEffect(() => {
     // Subscribe to the channel
     const channelName = `send-order-to-station-channel-1`;
     const channel = pusher.subscribe(channelName);
 
     // Bind to the event
-    channel.bind('send-order-to-station-event', (data) => {
-      console.log('Order notification received:', data?.data);
-      if(data?.data == "station")
-        {
-          dispatch(reduxApis.getStationData("all"));
-        }
-        if(data?.data == "coordinator")
-          {
-        
-          }
-          if(data?.data == "customer")
-            {
-          
-            }
+    channel.bind("send-order-to-station-event", (data) => {
+      console.log("Order notification received:", data);
+
+      if (data?.data == "order") {
+        dispatch(reduxApis.getCustomerData());
+        dispatch(setNewOrder( data?.id));
+      }
+
+      if (user?.type === "Station") {
+        dispatch(reduxApis.getStationData("all"));
+      } else if (user?.type === "Coordinator") {
+        dispatch(reduxApis.getCoordinatorData("all"));
+      }
     });
 
     // Cleanup the subscription on component unmount

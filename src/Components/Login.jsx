@@ -36,7 +36,7 @@ const Login = () => {
     onSuccess: ({ data: user, status }) => {
       console.log("DATA-USER-Login:", user);
       if (status === 200) {
-        dispatch(setUser(user?.data));
+        dispatch(setUser(user?.data?.user));
         toast.success(user?.message, { id: 1 });
         localStorage.setItem("token", user?.data?.token);
         if (user?.data?.user?.type === "Station") {
