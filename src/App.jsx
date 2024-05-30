@@ -11,12 +11,13 @@ import { onMessage } from "firebase/messaging";
 import { messaging } from "./firebase";
 import React, { useEffect } from 'react';
 import pusher from './pusherService';
+import reduxApis from "./redux/api";
+import { useDispatch } from "react-redux";
 
 function App() {
-  onMessage(messaging, async (payload) => {
-    console.log("Message received.", payload);
-  });
 
+  
+  const dispatch = useDispatch();
   useEffect(() => {
     // Subscribe to the channel
     const channelName = `send-order-to-station-channel-1`;
@@ -24,7 +25,19 @@ function App() {
 
     // Bind to the event
     channel.bind('send-order-to-station-event', (data) => {
-      console.log('Order notification received:', data);
+      console.log('Order notification received:', data?.data);
+      if(data?.data == "station")
+        {
+          dispatch(reduxApis.getStationData("all"));
+        }
+        if(data?.data == "coordinator")
+          {
+        
+          }
+          if(data?.data == "customer")
+            {
+          
+            }
     });
 
     // Cleanup the subscription on component unmount
