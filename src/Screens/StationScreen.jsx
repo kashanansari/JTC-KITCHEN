@@ -363,7 +363,7 @@ const StationScreen = () => {
                                   {pending?.sale_items?.map((order, index) => {
                                     return (
                                       <>
-                                        {console.log("ordersorders", order[1])}
+                                        {console.log("ordersorders", order)}
                                         <div className="products">
                                           {/* <h5>PRODUCTS:</h5> */}
                                           <div className="one">
@@ -408,7 +408,7 @@ const StationScreen = () => {
                       })
                     ) : (
                       <p className="no-order-found">
-                        No orders have been completed yet
+                        No orders have been completed yet.
                       </p>
                     )}
                   </>
