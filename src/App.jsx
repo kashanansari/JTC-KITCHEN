@@ -13,7 +13,7 @@ import { messaging } from "./firebase";
 
 function App() {
   onMessage(messaging, async (payload) => {
-    console.log("Message received. ", payload);
+    console.log("Message received.", payload);
   });
   return (
     <>

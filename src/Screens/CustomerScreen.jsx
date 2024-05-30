@@ -1,41 +1,65 @@
-import React from "react";
+import React, { useEffect } from "react";
 import apis from "../services";
 import { useQuery } from "@tanstack/react-query";
+import reduxApis from "../redux/api";
+import { messaging } from "../firebase";
+import { getMessaging, getToken } from "firebase/messaging";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 const CustomerScreen = () => {
-  const {
-    isLoading,
-    error,
-    refetch,
-    data: { data: getCustomerData } = {},
-  } = useQuery({
-    queryKey: ["getCustomerDetail"],
-    queryFn: () => apis.getCustomerData(),
-    onError: (error) => {
-      console.error("Error geting Order History:", error);
-      // toast.error("Failed to fetch products. Please try again later.");
-    },
-  });
+  let { user } = useSelector((store) => store.user.user);
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { customer, loading } = useSelector((store) => store.customer);
+  console.log("GET CUSTOMER DATA THROUGH REDUX API ", customer);
 
-  const orders = [
-    { orderId: "#1001", status: "Pending" },
-    { orderId: "#1002", status: "Shipped" },
-    { orderId: "#1003", status: "completed" },
-    { orderId: "#1004", status: "Cancelled" },
-    { orderId: "#1005", status: "Pending" },
-    { orderId: "#1001", status: "Pending" },
-    { orderId: "#1002", status: "Shipped" },
-    { orderId: "#1003", status: "completed" },
-    { orderId: "#1004", status: "Cancelled" },
-    { orderId: "#1005", status: "Pending" },
-    { orderId: "#1001", status: "Pending" },
-    { orderId: "#1002", status: "Shipped" },
-    { orderId: "#1003", status: "completed" },
-    { orderId: "#1004", status: "Cancelled" },
-    { orderId: "#1005", status: "Pending" },
-  ];
+  const fetchCustomerData = () => {
+    dispatch(reduxApis.getCustomerData());
+  };
+  useEffect(() => {
+    fetchCustomerData();
+  }, []);
 
-  console.log("getCustomerDatagetCustomerData", getCustomerData);
+  // const {
+  //   isLoading,
+  //   error,
+  //   refetch,
+  //   data: { data: getCustomerData } = {},
+  // } = useQuery({
+  //   queryKey: ["getCustomerDetail"],
+  //   queryFn: () => apis.getCustomerData(),
+  //   onError: (error) => {
+  //     console.error("Error geting Order History:", error);
+  //     // toast.error("Failed to fetch products. Please try again later.");
+  //   },
+  // });
+
+  const fetchToken = async () => {
+    return getToken(messaging, {
+      vapidKey:
+        "BEi5L-bkWNbgKBKL3KBiymjzMl1q_rIzhKpl2IhRI8nwE5SMFH2kmx1fXgPSbopXuEZi-7Z804u3s33FVO9EyTY",
+    })
+      .then(async (currentToken) => {
+        console.log("currentTokencurrentToken", currentToken);
+        if (currentToken) {
+          if (user) {
+            mutateUpdateProfile({ firebase_web_token: currentToken });
+          }
+        }
+      })
+      .catch((err) => {
+        console.log("An error occurred while retrieving token. ", err);
+      });
+  };
+
+  useEffect(() => {
+    (async () => {
+      if (user) {
+        await fetchToken();
+      }
+    })();
+  }, []);
   return (
     <>
       <div className="header-customer">
@@ -56,23 +80,24 @@ const CustomerScreen = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {getCustomerData?.data?.pending?.orders?.map(
-                    (orderPending, index) => (
-                      <tr
-                        key={orderPending?.id}
-                        // className={
-                        //   order.status === "completed" ? "blink-animation" : ""
-                        // }
-                      >
-                        {console.log("orderPending", orderPending)}
-                        <td style={{ background: "transparent" }}>
-                          {orderPending?.id}
-                        </td>
-                        <td style={{ background: "transparent" }}>
-                          {orderPending?.status === 0 && <>Pending</>}
-                        </td>
-                      </tr>
+                  {customer?.pending?.orders?.length > 0 ? (
+                    customer?.pending?.orders.map(
+                      (orderPending, index) => (
+                        <tr key={orderPending?.id}>
+                          {console.log("orderPending", orderPending)}
+                          <td style={{ background: "transparent" }}>
+                            {orderPending?.id}
+                          </td>
+                          <td style={{ background: "transparent" }}>
+                            {orderPending?.status === 0 && <>Pending</>}
+                          </td>
+                        </tr>
+                      )
                     )
+                  ) : (
+                    <p className="no-order-found">
+                      No orders are currently on pending.
+                    </p>
                   )}
                 </tbody>
               </table>
@@ -81,7 +106,7 @@ const CustomerScreen = () => {
           <div className="col-4 ">
             <div className="container-preparing">
               <p className="status-heading">Order In Preparing</p>
-              {getCustomerData?.data?.preparing?.orders?.length > 0 ? (
+              
                 <table>
                   <thead>
                     <tr>
@@ -90,36 +115,36 @@ const CustomerScreen = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {getCustomerData?.data?.preparing?.orders?.map(
+
+                  {customer?.preparing?.orders?.length > 0 ? (
+                    customer?.preparing?.orders.map(
                       (orderPending, index) => (
-                        <tr
-                          key={orderPending?.id}
-                          // className={
-                          //   order.status === "completed" ? "blink-animation" : ""
-                          // }
-                        >
+                        <tr key={orderPending?.id}>
                           {console.log("orderPending", orderPending)}
                           <td style={{ background: "transparent" }}>
                             {orderPending?.id}
                           </td>
                           <td style={{ background: "transparent" }}>
-                            {orderPending?.status === 0 && <>Pending</>}
+                            {orderPending?.status === 2 && <>Pending</>}
                           </td>
                         </tr>
                       )
-                    )}
+                    )
+                  ) : (
+                    <p className="no-order-found">
+                      No orders are currently on preparing.
+                    </p>
+                  )}
                   </tbody>
                 </table>
-              ) : (
-                <p className="no-order-found">No Order Found</p>
-              )}
+           
             </div>
           </div>
           <div className="col-4 ">
             <div className="container-compelete">
               <p className="status-heading">Ready For Pickup</p>
 
-              {getCustomerData?.data?.completed?.orders?.length > 0 ? (
+    
                 <table>
                   <thead>
                     <tr>
@@ -128,29 +153,30 @@ const CustomerScreen = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {getCustomerData?.data?.completed?.orders?.map(
+                  {customer?.completed?.orders?.length > 0 ? (
+                    customer?.completed?.orders.map(
                       (orderPending, index) => (
-                        <tr
-                          key={orderPending?.id}
-                          // className={
-                          //   order.status === "completed" ? "blink-animation" : ""
-                          // }
-                        >
-                          {console.log("orderPending", orderPending)}
+                        <tr key={orderPending?.id}>
+                          {/* {console.log("orderPending", orderPending)} */}
                           <td style={{ background: "transparent" }}>
                             {orderPending?.id}
                           </td>
                           <td style={{ background: "transparent" }}>
-                            {orderPending?.status === 0 && <>Pending</>}
+                            {orderPending?.status === 4 && <>Completed</>}
                           </td>
                         </tr>
                       )
-                    )}
+                    )
+                  ) : (
+                    <p className="no-order-found">
+                      No orders are currently on Completed.
+                    </p>
+                  )}
                   </tbody>
                 </table>
-              ) : (
+              {/* ) : (
                 <p className="no-order-found">No Order Found</p>
-              )}
+              )} */}
             </div>
           </div>
         </div>
@@ -160,3 +186,23 @@ const CustomerScreen = () => {
 };
 
 export default CustomerScreen;
+
+
+// {getCustomerData?.data?.completed?.orders?.map(
+//   (orderPending, index) => (
+//     <tr
+//       key={orderPending?.id}
+//       // className={
+//       //   order.status === "completed" ? "blink-animation" : ""
+//       // }
+//     >
+//       {console.log("orderPending", orderPending)}
+//       <td style={{ background: "transparent" }}>
+//         {orderPending?.id}
+//       </td>
+//       <td style={{ background: "transparent" }}>
+//         {orderPending?.status === 4 && <>Completed</>}
+//       </td>
+//     </tr>
+//   )
+// )}

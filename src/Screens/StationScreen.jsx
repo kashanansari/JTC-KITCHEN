@@ -23,9 +23,9 @@ const StationScreen = () => {
   const fetchStationData = () => {
     dispatch(reduxApis.getStationData(search));
   };
-  useEffect(() => {
-    fetchStationData();
-  }, []);
+  // useEffect(() => {
+  //   fetchStationData();
+  // }, []);
 
   useEffect(() => {
     const timerId = setTimeout(() => {
@@ -69,7 +69,8 @@ const StationScreen = () => {
     onSuccess: ({ data: statusStation, status }) => {
       console.log("statusStationstatusStation:", statusStation);
       if (status === 200) {
-        dispatch(setStation(statusStation?.data));
+        fetchStationData();
+        // dispatch(setStation(statusStation?.data));
       }
     },
   });
@@ -164,7 +165,7 @@ const StationScreen = () => {
                 }`}
                 onClick={() => setActiveFilterBtn("completed")}
               >
-                Completed ( {station.completed?.count} )
+                Completed ( {station?.completed?.count} )
               </button>
             </div>
           </div>
@@ -214,16 +215,16 @@ const StationScreen = () => {
                                               getOrderID={getOrderID}
                                               orderId={order?.id}
                                               defaultValue={
-                                                pending?.status == 0
+                                                order?.status == 0
                                                   ? "Pending"
-                                                  : pending?.status == 2
+                                                  : order?.status == 2
                                                   ? "Preparing"
                                                   : "Completed"
                                               }
                                               id={
-                                                pending?.status == 0
+                                                order?.status == 0
                                                   ? 0
-                                                  : pending?.status == 2
+                                                  : order?.status == 2
                                                   ? 2
                                                   : 4
                                               }
@@ -276,27 +277,42 @@ const StationScreen = () => {
                                     <p>Order ID</p>
                                     <p>#{pending?.id}</p>
                                   </div>
+                                  <h5 className="product-head">PRODUCTS:</h5>
                                   {pending?.sale_items?.map((order, index) => {
                                     return (
                                       <>
                                         {/* {console.log("ordersorders", order)} */}
                                         <div className="products">
-                                          <h5>PRODUCTS:</h5>
+                                          {/* <h5>PRODUCTS:</h5> */}
                                           <div className="one">
                                             <p className="productName">
                                               {order?.product?.name}{" "}
                                               <span>x{order?.quantity}</span>
                                             </p>
-                                            <p className="status">
+                                            {/* <p className="status">
                                               {pending?.status == 0
                                                 ? "(Pending)"
                                                 : pending?.status == 2
                                                 ? "(Preparing)"
                                                 : "(Completed)"}
-                                            </p>
+                                            </p> */}
                                             <DropDownStatus
                                               getOrderID={getOrderID}
                                               orderId={order?.id}
+                                              defaultValue={
+                                                order?.status == 0
+                                                  ? "Pending"
+                                                  : order?.status == 2
+                                                  ? "Preparing"
+                                                  : "Completed"
+                                              }
+                                              id={
+                                                order?.status == 0
+                                                  ? 0
+                                                  : order?.status == 2
+                                                  ? 2
+                                                  : 4
+                                              }
                                             />
                                           </div>
                                           {order?.sale_item_addons?.map(
@@ -343,12 +359,13 @@ const StationScreen = () => {
                                     <p>Order ID</p>
                                     <p>#{pending?.id}</p>
                                   </div>
+                                  <h5 className="product-head">PRODUCTS:</h5>
                                   {pending?.sale_items?.map((order, index) => {
                                     return (
                                       <>
                                         {console.log("ordersorders", order[1])}
                                         <div className="products">
-                                          <h5>PRODUCTS:</h5>
+                                          {/* <h5>PRODUCTS:</h5> */}
                                           <div className="one">
                                             <p className="productName">
                                               {order?.product?.name}{" "}
@@ -356,10 +373,10 @@ const StationScreen = () => {
                                             </p>
                                             <p className="status">
                                               {pending?.status == 0
-                                                ? "(Pending)"
+                                                ? "Pending"
                                                 : pending?.status == 2
-                                                ? "(Preparing)"
-                                                : "(Completed)"}
+                                                ? "Preparing"
+                                                : "Completed"}
                                             </p>
                                             {/* <DropDownStatus
                                             getOrderID={getOrderID}

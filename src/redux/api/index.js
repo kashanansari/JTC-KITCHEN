@@ -32,17 +32,18 @@ const getAllProductWithCategory = createAsyncThunk(
     await apis.getAllProductWithCategory(userId, sort_by, filterMin, filterMax)
 );
 
-
 const getStationData = createAsyncThunk(
   "GET ALL STATION DATA",
-  async ( search ) => await apis.getStationData(search)
+  async (search) => await apis.getStationData(search)
 );
 const getCoordinatorData = createAsyncThunk(
   "GET ALL COORDINATOR DATA",
-  async (search ) => await apis.getCoordinatorData(search)
+  async (search) => await apis.getCoordinatorData(search)
 );
-
-
+const getCustomerData = createAsyncThunk(
+  "GET ALL CUSTOMER DATA",
+  async (id) => await apis.getCustomerData(id)
+);
 
 /***********    ADMIN USER REDUX APIS     ***********/
 const adminLogin = createAsyncThunk("Admin Login", async (body) =>
@@ -58,7 +59,8 @@ const reduxApis = {
   getAllStore,
   getAllProductWithCategory,
   getStationData,
-  getCoordinatorData
+  getCoordinatorData,
+  getCustomerData
 };
 
 export default reduxApis;
