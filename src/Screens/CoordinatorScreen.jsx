@@ -202,9 +202,9 @@ const CoordinatorScreen = () => {
                                           <span>x{order?.quantity}</span>
                                         </p>
                                         <p className="status">
-                                          {pending?.status == 0
+                                          {order?.status == 0
                                             ? "Pending"
-                                            : pending?.status == 2
+                                            : order?.status == 2
                                             ? "Preparing"
                                             : "Completed"}
                                         </p>
@@ -315,9 +315,9 @@ const CoordinatorScreen = () => {
                                           <span>x{order?.quantity}</span>
                                         </p>
                                         <p className="status">
-                                          {pending?.status == 0
+                                          {order?.status == 0
                                             ? "Pending"
-                                            : pending?.status == 2
+                                            : order?.status == 2
                                             ? "Preparing"
                                             : "Completed"}
                                         </p>
@@ -340,7 +340,24 @@ const CoordinatorScreen = () => {
                                 })}
                               </div>
                             </div>
-
+                            <DropDownStatus
+                              getOrderID={getOrderID}
+                              orderId={pending?.id}
+                              defaultValue={
+                                pending?.status == 0
+                                  ? "Pending"
+                                  : pending?.status == 2
+                                  ? "Preparing"
+                                  : "Completed"
+                              }
+                              id={
+                                pending?.status == 0
+                                  ? 0
+                                  : pending?.status == 2
+                                  ? 2
+                                  : 4
+                              }
+                            />
                             {/* <div className="status">
                                 <DropdownButton
                                   id="dropdown-basic-button"
@@ -413,9 +430,9 @@ const CoordinatorScreen = () => {
                                           <span>x{order?.quantity}</span>
                                         </p>
                                         <p className="status">
-                                          {pending?.status == 0
+                                          {order?.status == 0
                                             ? "Pending"
-                                            : pending?.status == 2
+                                            : order?.status == 2
                                             ? "Preparing"
                                             : "Completed"}
                                         </p>

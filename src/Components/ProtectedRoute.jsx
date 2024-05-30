@@ -20,18 +20,19 @@ import React from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import { useSelector } from "react-redux";
 
-const ProtectedRoute = ({ allowedRoles, redirectTo }) => {
-  const user = useSelector((state) => state.user.user);
-  console.log("user", user);
-
-  if (!user) {
-    return <Navigate to="/login" />;
-  }
-  if (!allowedRoles.includes(user?.user?.type)) {
-    return <Navigate to={redirectTo} />;
-  }
-
-  return <Outlet />;
+const ProtectedRoute = ({station = false, coordinator = false}) => {
+  const user = useSelector((state) => state?.user);
+  console.log("user1234", user);
+  console.log("stationstation", station);
+  
+  console.log("coordinatorcoordinator", coordinator);
+  if (station ) {
+    return user?.user?.type == "Station" ? <Outlet /> : <Navigate to={"/login"} />;
+}
+else if(coordinator)
+ {
+  return user?.user?.type == "Coordinator" ? <Outlet /> : <Navigate to={"/login"} />;
+}
 };
 
 export default ProtectedRoute;

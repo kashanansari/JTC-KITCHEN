@@ -54,32 +54,22 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/" element={<Login />} />
         <Route path="/*" element={<Login />} />
-
-        {/* <Route
-          element={
-            <ProtectedRoute allowedRoles={["Station"]} redirectTo="/station" />
-          }
-        > */}
-        <Route path="/station" element={<StationScreen />} />
-        {/* </Route> */}
-
-        {/* <Route
-          element={
-            <ProtectedRoute
-              allowedRoles={["Coordinator"]}
-              redirectTo="/coordinator"
-            />
-          }
-        > */}
-        <Route path="/coordinator" element={<CoordinatorScreen />} />
-        {/* </Route> */}
-
-        {/* <Route element={<ProtectedRoute />}> */}
-        {/* <Route path="/station" element={<StationScreen />} />
-          <Route path="/coordinator" element={<CoordinatorScreen />} /> */}
         <Route path="/customer" element={<CustomerScreen />} />
-        {/* </Route> */}
+
+
+
+        <Route element={<ProtectedRoute  coordinator/>}>
+          <Route path="/coordinator" element={<CoordinatorScreen />} />
+        </Route>
+
+        <Route element={<ProtectedRoute station/>}>
+        <Route path="/station" element={<StationScreen />} />
+        </Route>
+
+
       </Routes>
+
+
     </>
   );
 }
