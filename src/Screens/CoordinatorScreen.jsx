@@ -26,13 +26,13 @@ const CoordinatorScreen = () => {
     dispatch(reduxApis.getCoordinatorData(search));
   };
   useEffect(() => {
-    fetchCoordinatorData();
-  }, []);
-
-  useEffect(() => {
     const timerId = setTimeout(() => {
       fetchCoordinatorData();
     }, 1000);
+
+    // Fetch on initial render
+    // fetchCoordinatorData();
+
     return () => {
       clearTimeout(timerId);
     };

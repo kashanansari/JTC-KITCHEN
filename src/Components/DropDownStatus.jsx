@@ -37,7 +37,9 @@ const DropDownStatus = ({ getOrderID, orderId, defaultValue, id }) => {
           value={id === 0 ? 0 : id === 2 ? 2 : 4}
           // onClick={() => getOrderID(orderId, id)}
         >
+          <p>
           {defaultValue}
+          </p>
         </div>
         {showDropDown && (
           <div className="dropdownOption">

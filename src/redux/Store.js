@@ -5,11 +5,13 @@ import { persistReducer } from "redux-persist";
 import { combineReducers } from "redux";
 import storage from "redux-persist/lib/storage";
 import CoordinatorSlice from "./slice/CoordinatorSlice";
+import CustomerSlice from "./slice/CustomerSlice";
 
 const reducers = combineReducers({
   user: userReducers,
   station: stationSlice,
   coordinator: CoordinatorSlice,
+  customer: CustomerSlice,
 });
 const persistConfig = {
   key: "user",
