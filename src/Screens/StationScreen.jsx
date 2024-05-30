@@ -371,10 +371,10 @@ const StationScreen = () => {
                                               {order?.product?.name}{" "}
                                               <span>x{order?.quantity}</span>
                                             </p>
-                                            <p className="status">
-                                              {pending?.status == 0
+                                            <p className="status" style={{color:"#e0201c"}}>
+                                              {order?.status == 0
                                                 ? "Pending"
-                                                : pending?.status == 2
+                                                : order?.status == 2
                                                 ? "Preparing"
                                                 : "Completed"}
                                             </p>

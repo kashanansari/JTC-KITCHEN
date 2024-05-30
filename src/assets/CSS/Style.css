@@ -436,7 +436,7 @@
   max-width: 200px;
 }
 #station .main-container .product-container-main .products .status {
-  color: #e0201c;
+  color: #3e3e3e;
   font-family: "Poppins", sans-serif;
   letter-spacing: 0;
   font-size: 16px;
@@ -644,7 +644,7 @@
 .custom-dropdown .selectedValue p{
   border: 1px solid #3e3e3e;
   border-radius: 4px;
-  padding: 2px 4px;
+  padding: 2px 16px;
   font-size: 15px;
   margin-bottom: 2px;
 }
@@ -659,5 +659,5 @@
   width: 100%;
 }
 .custom-dropdown  .dropdownOption ul li{
-  font-size: 14px;
+  font-size: 13px;
 }
