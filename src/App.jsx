@@ -19,11 +19,11 @@ function App() {
 
   useEffect(() => {
     // Subscribe to the channel
-    const channelName = `admin-send-order-to-rider-channel-123`;
+    const channelName = `send-order-to-station-channel-1`;
     const channel = pusher.subscribe(channelName);
 
     // Bind to the event
-    channel.bind('admin-send-order-to-rider-event', (data) => {
+    channel.bind('send-order-to-station-event', (data) => {
       console.log('Order notification received:', data);
     });
 
