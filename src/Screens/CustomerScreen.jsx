@@ -77,7 +77,7 @@ const CustomerScreen = () => {
     }
   };
   return (
-    <>
+    < >
       <div className="header-customer">
         <img src="/assets/images/infyom.png" alt="logo" />
         {isFullscreen === true ? (
