@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import apis from "../services";
 import { useQuery } from "@tanstack/react-query";
 import reduxApis from "../redux/api";
@@ -6,6 +6,7 @@ import { messaging } from "../firebase";
 import { getMessaging, getToken } from "firebase/messaging";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { FaMaximize, FaMinimize } from "react-icons/fa6";
 
 const CustomerScreen = () => {
   let { user } = useSelector((store) => store.user);
@@ -62,10 +63,36 @@ const CustomerScreen = () => {
       }
     })();
   }, []);
+
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const fullScreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+      setIsFullscreen(true);
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+        setIsFullscreen(false);
+      }
+    }
+  };
   return (
     <>
       <div className="header-customer">
         <img src="/assets/images/infyom.png" alt="logo" />
+        {isFullscreen === true ? (
+            <FaMinimize
+              onClick={() => fullScreen()}
+              style={{ cursor: "pointer" }}
+              size={30}
+            />
+          ) : (
+            <FaMaximize
+              onClick={() => fullScreen()}
+              style={{ cursor: "pointer" }}
+              size={30}
+            />
+          )}
         {/* <button>Logout</button> */}
       </div>
       <div className="container mt-2 mb-5" id="customer">

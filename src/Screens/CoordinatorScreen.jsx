@@ -10,16 +10,20 @@ import reduxApis from "../redux/api";
 import DropDownStatus from "../Components/DropDownStatus";
 import { messaging } from "../firebase";
 import { getMessaging, getToken } from "firebase/messaging";
+import { FaMaximize, FaMinimize } from "react-icons/fa6";
+import { MdExpandMore } from "react-icons/md";
 
 const CoordinatorScreen = () => {
   const [activeFilterBtn, setActiveFilterBtn] = useState("pending");
   const [search, setSearch] = useState("all");
+  const [expandedOrders, setExpandedOrders] = useState({});
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   let { user } = useSelector((store) => store.user);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { coordinator, loading } = useSelector((store) => store.coordinator);
-  // console.log("COORDINATOR DATA THROUGH REDUX API DATA", coordinator);
+  console.log("COORDINATOR DATA THROUGH REDUX API DATA", coordinator);
   // console.log("COORDINATOR DATA THROUGH REDUX API DATA", coordinator.completed.orders);
 
   const fetchCoordinatorData = () => {
@@ -103,13 +107,49 @@ const CoordinatorScreen = () => {
         await fetchToken();
       }
     })();
-  }, []); 
+  }, []);
+
+  const toggleExpanded = (orderId) => {
+    console.log("orderIDD", orderId);
+    setExpandedOrders((prevState) => ({
+      ...prevState,
+      [orderId]: !prevState[orderId],
+    }));
+  };
+
+  const fullScreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+      setIsFullscreen(true);
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+        setIsFullscreen(false);
+      }
+    }
+  };
 
   return (
     <>
       <div className="header">
         <img src="/assets/images/infyom.png" alt="logo" />
-        <button onClick={logoutHandler}>Logout</button>
+        <div style={{ display: "flex", gap: "50px", alignItems: "center" }}>
+          {isFullscreen === true ? (
+            <FaMinimize
+              onClick={() => fullScreen()}
+              style={{ cursor: "pointer" }}
+              size={30}
+            />
+          ) : (
+            <FaMaximize
+              onClick={() => fullScreen()}
+              style={{ cursor: "pointer" }}
+              size={30}
+            />
+          )}
+
+          <button onClick={logoutHandler}>Logout</button>
+        </div>
       </div>
 
       <div className="container mt-2" id="coordinator">
@@ -161,95 +201,114 @@ const CoordinatorScreen = () => {
             {activeFilterBtn === "pending" && (
               <>
                 {coordinator?.pending?.orders.length > 0 ? (
-                  coordinator?.pending?.orders.map((pending, index) => {
-                    return (
-                      <React.Fragment>
-                        {/* {console.log("pendingCor", pending)} */}
-                        <div className="col-4 mb-4" key={index}>
-                          <div className="main-container">
-                            {/* <h4>Item Status</h4> */}
-                            <div className="customer-container">
-                              <div className="order-ID">
-                                <p>Order ID:</p>
-                                <p>#{pending?.id}</p>
+                  coordinator?.pending?.orders
+                    .slice()
+                    .reverse()
+                    .map((pending, index) => {
+                      const isExpanded = expandedOrders[pending?.id] || false;
+
+                      return (
+                        <React.Fragment>
+                          {/* {console.log("pendingCor", pending)} */}
+                          <div className="col-4 mb-4" key={index}>
+                            <div className="main-container">
+                              {/* <h4>Item Status</h4> */}
+                              <div className="customer-container">
+                                <div className="order-ID">
+                                  <p>Order ID:</p>
+                                  <p>#{pending?.id}</p>
+                                </div>
+                                <div className="order-type">
+                                  <p>Order Type</p>
+                                  <p>{pending?.order_type}</p>
+                                </div>
+                                <div className="order-type">
+                                  <p>Payment Type</p>
+                                  <p>{pending?.paymentType}</p>
+                                </div>
+                                <div className="user-name">
+                                  <p>Name:</p>
+                                  <p>
+                                    {pending?.ecommerceuser?.first_name}{" "}
+                                    {pending?.ecommerceuser?.last_name}{" "}
+                                  </p>
+                                </div>
                               </div>
-                              <div className="order-type">
-                                <p>Order Type</p>
-                                <p>{pending?.order_type}</p>
+                              <div className="product-container-main">
+                                <div className="products">
+                                  <h5>PRODUCTS:</h5>
+                                  {pending?.sale_items
+                                    ?.slice(
+                                      0,
+                                      isExpanded ? pending.sale_items.length : 2
+                                    )
+                                    .map((order, index) => {
+                                      return (
+                                        <>
+                                          {console.log("order", order)}
+                                          <div className="one">
+                                            <p className="productName">
+                                              {order?.product?.name}{" "}
+                                              <span>x{order?.quantity}</span>
+                                            </p>
+                                            <p className="status">
+                                              {order?.status == 0
+                                                ? "Pending"
+                                                : order?.status == 2
+                                                ? "Preparing"
+                                                : "Completed"}
+                                            </p>
+                                          </div>
+                                          {order?.sale_item_addons?.map(
+                                            (addons, index) => {
+                                              return (
+                                                <>
+                                                  <div className="addons">
+                                                    <div className="one-addons">
+                                                      <p>{addons?.value}</p>
+                                                    </div>
+                                                  </div>
+                                                </>
+                                              );
+                                            }
+                                          )}
+                                        </>
+                                      );
+                                    })}
+                                </div>
+                                {pending?.sale_items?.length > 2 && (
+                                  <div className="viewmore-wrapper">
+                                    <button
+                                      onClick={() =>
+                                        toggleExpanded(pending?.id)
+                                      }
+                                    >
+                                      {isExpanded ? "View Less" : "View More"}
+                                      <MdExpandMore size={20} />
+                                    </button>
+                                  </div>
+                                )}
                               </div>
-                              <div className="order-type">
-                                <p>Payment Type</p>
-                                <p>{pending?.paymentType}</p>
-                              </div>
-                              <div className="user-name">
-                                <p>Name:</p>
-                                <p>
-                                  {pending?.ecommerceuser?.first_name}{" "}
-                                  {pending?.ecommerceuser?.last_name}{" "}
-                                </p>
-                              </div>
-                            </div>
-                            <div className="product-container-main">
-                              <div className="products">
-                                <h5>PRODUCTS:</h5>
-                                {pending?.sale_items?.map((order, index) => {
-                                  return (
-                                    <>
-                                      {console.log("order", order)}
-                                      <div className="one">
-                                        <p className="productName">
-                                          {order?.product?.name}{" "}
-                                          <span>x{order?.quantity}</span>
-                                        </p>
-                                        <p className="status">
-                                          {order?.status == 0
-                                            ? "Pending"
-                                            : order?.status == 2
-                                            ? "Preparing"
-                                            : "Completed"}
-                                        </p>
-                                      </div>
-                                      {order?.sale_item_addons?.map(
-                                        (addons, index) => {
-                                          return (
-                                            <>
-                                              <div className="addons">
-                                                <div className="one-addons">
-                                                  <p>{addons?.value}</p>
-                                                </div>
-                                              </div>
-                                            </>
-                                          );
-                                        }
-                                      )}
-                                    </>
-                                  );
-                                })}
-                              </div>
-                            </div>
-                            {/* <DropDownStatus
+
+                              <DropDownStatus
                                 getOrderID={getOrderID}
                                 orderId={pending?.id}
-                              /> */}
-                            <DropDownStatus
-                              getOrderID={getOrderID}
-                              orderId={pending?.id}
-                              defaultValue={
-                                pending?.status == 0
-                                  ? "Pending"
-                                  : pending?.status == 2
-                                  ? "Preparing"
-                                  : "Completed"
-                              }
-                              id={
-                                pending?.status == 0
-                                  ? 0
-                                  : pending?.status == 2
-                                  ? 2
-                                  : 4
-                              }
-                            />
-                            {/* <div className="status">
+                                defaultValue={
+                                  pending?.status == 0
+                                    ? "Pending"
+                                    : pending?.status == 2
+                                    ? "Preparing"
+                                    : "Completed"
+                                }
+                                id={
+                                  pending?.status == 0
+                                    ? 0
+                                    : pending?.status == 2
+                                    ? 2
+                                    : 4
+                                }
+                              />
+                              {/* <div className="status">
                                 <DropdownButton
                                   id="dropdown-basic-button"
                                   title="Select"
@@ -260,11 +319,11 @@ const CoordinatorScreen = () => {
                                   <Dropdown.Item>Completed</Dropdown.Item>
                                 </DropdownButton>
                               </div> */}
+                            </div>
                           </div>
-                        </div>
-                      </React.Fragment>
-                    );
-                  })
+                        </React.Fragment>
+                      );
+                    })
                 ) : (
                   <p className="no-order-found">
                     No orders are currently on pending.
@@ -275,111 +334,115 @@ const CoordinatorScreen = () => {
             {activeFilterBtn === "preparing" && (
               <>
                 {coordinator?.preparing?.orders.length > 0 ? (
-                  coordinator?.preparing?.orders.map((pending, index) => {
-                    return (
-                      <React.Fragment key={index}>
-                        {console.log("pendingCor", pending)}
-                        <div className="col-4 mb-4">
-                          <div className="main-container">
-                            {/* <h4>Item Status</h4> */}
-                            <div className="customer-container">
-                              <div className="order-ID">
-                                <p>Order ID:</p>
-                                <p>#{pending?.id}</p>
+                  coordinator?.preparing?.orders
+                    .slice()
+                    .reverse()
+                    .map((pending, index) => {
+                      const isExpanded = expandedOrders[pending?.id] || false;
+                      return (
+                        <React.Fragment key={index}>
+                          {/* {console.log("pendingCor", pending)} */}
+                          <div className="col-4 mb-4">
+                            <div className="main-container">
+                              {/* <h4>Item Status</h4> */}
+                              <div className="customer-container">
+                                <div className="order-ID">
+                                  <p>Order ID:</p>
+                                  <p>#{pending?.id}</p>
+                                </div>
+                                <div className="order-type">
+                                  <p>Order Type</p>
+                                  <p>{pending?.order_type}</p>
+                                </div>
+                                <div className="order-type">
+                                  <p>Payment Type</p>
+                                  <p>{pending?.paymentType}</p>
+                                </div>
+                                <div className="user-name">
+                                  <p>Name:</p>
+                                  <p>
+                                    {pending?.ecommerceuser?.first_name}{" "}
+                                    {pending?.ecommerceuser?.last_name}{" "}
+                                  </p>
+                                </div>
                               </div>
-                              <div className="order-type">
-                                <p>Order Type</p>
-                                <p>{pending?.order_type}</p>
+                              <div className="product-container-main">
+                                <div className="products">
+                                  <h5>PRODUCTS:</h5>
+                                  {pending?.sale_items
+                                    ?.slice(
+                                      0,
+                                      isExpanded ? pending.sale_items.length : 2
+                                    )
+                                    .map((order, index) => {
+                                      return (
+                                        <>
+                                          <div className="one">
+                                            <p className="productName">
+                                              {order?.product?.name}{" "}
+                                              <span>x{order?.quantity}</span>
+                                            </p>
+                                            <p className="status">
+                                              {order?.status == 0
+                                                ? "Pending"
+                                                : order?.status == 2
+                                                ? "Preparing"
+                                                : "Completed"}
+                                            </p>
+                                          </div>
+                                          {order?.sale_item_addons?.map(
+                                            (addons, index) => {
+                                              return (
+                                                <>
+                                                  <div className="addons">
+                                                    <div className="one-addons">
+                                                      <p>{addons?.value}</p>
+                                                    </div>
+                                                  </div>
+                                                </>
+                                              );
+                                            }
+                                          )}
+                                        </>
+                                      );
+                                    })}
+                                </div>
+                                {pending?.sale_items?.length > 2 && (
+                                  <div className="viewmore-wrapper">
+                                    <button
+                                      onClick={() =>
+                                        toggleExpanded(pending?.id)
+                                      }
+                                    >
+                                      {isExpanded ? "View Less" : "View More"}
+                                      <MdExpandMore size={20} />
+                                    </button>
+                                  </div>
+                                )}
                               </div>
-                              <div className="order-type">
-                                <p>Payment Type</p>
-                                <p>{pending?.paymentType}</p>
-                              </div>
-                              <div className="user-name">
-                                <p>Name:</p>
-                                <p>
-                                  {pending?.ecommerceuser?.first_name}{" "}
-                                  {pending?.ecommerceuser?.last_name}{" "}
-                                </p>
-                              </div>
+                              <DropDownStatus
+                                getOrderID={getOrderID}
+                                orderId={pending?.id}
+                                defaultValue={
+                                  pending?.status == 0
+                                    ? "Pending"
+                                    : pending?.status == 2
+                                    ? "Preparing"
+                                    : "Completed"
+                                }
+                                id={
+                                  pending?.status == 0
+                                    ? 0
+                                    : pending?.status == 2
+                                    ? 2
+                                    : 4
+                                }
+                              />
                             </div>
-                            <div className="product-container-main">
-                              <div className="products">
-                                <h5>PRODUCTS:</h5>
-                                {pending?.sale_items?.map((order, index) => {
-                                  return (
-                                    <>
-                                      <div className="one">
-                                        <p className="productName">
-                                          {order?.product?.name}{" "}
-                                          <span>x{order?.quantity}</span>
-                                        </p>
-                                        <p className="status">
-                                          {order?.status == 0
-                                            ? "Pending"
-                                            : order?.status == 2
-                                            ? "Preparing"
-                                            : "Completed"}
-                                        </p>
-                                      </div>
-                                      {order?.sale_item_addons?.map(
-                                        (addons, index) => {
-                                          return (
-                                            <>
-                                              <div className="addons">
-                                                <div className="one-addons">
-                                                  <p>{addons?.value}</p>
-                                                </div>
-                                              </div>
-                                            </>
-                                          );
-                                        }
-                                      )}
-                                    </>
-                                  );
-                                })}
-                              </div>
-                            </div>
-                            <DropDownStatus
-                              getOrderID={getOrderID}
-                              orderId={pending?.id}
-                              defaultValue={
-                                pending?.status == 0
-                                  ? "Pending"
-                                  : pending?.status == 2
-                                  ? "Preparing"
-                                  : "Completed"
-                              }
-                              id={
-                                pending?.status == 0
-                                  ? 0
-                                  : pending?.status == 2
-                                  ? 2
-                                  : 4
-                              }
-                            />
-                            {/* <div className="status">
-                                <DropdownButton
-                                  id="dropdown-basic-button"
-                                  title="Select"
-                                  variant="secondary"
-                                >
-                                  <Dropdown.Item href="#/action-1">
-                                    Pending
-                                  </Dropdown.Item>
-                                  <Dropdown.Item href="#/action-2">
-                                    Preparing
-                                  </Dropdown.Item>
-                                  <Dropdown.Item href="#/action-3">
-                                    Completed
-                                  </Dropdown.Item>
-                                </DropdownButton>
-                              </div> */}
                           </div>
-                        </div>
-                      </React.Fragment>
-                    );
-                  })
+                        </React.Fragment>
+                      );
+                    })
                 ) : (
                   <p className="no-order-found">
                     No orders are currently on Preparing.
@@ -390,76 +453,97 @@ const CoordinatorScreen = () => {
             {activeFilterBtn === "completed" && (
               <>
                 {coordinator?.completed?.orders.length > 0 ? (
-                  coordinator?.completed?.orders.map((pending, index) => {
-                    return (
-                      <React.Fragment key={index}>
-                        {console.log("pendingCor", pending)}
-                        <div className="col-4 mb-4">
-                          <div className="main-container">
-                            {/* <h4>Item Status</h4> */}
-                            <div className="customer-container">
-                              <div className="order-ID">
-                                <p>Order ID:</p>
-                                <p>#{pending?.id}</p>
+                  coordinator?.completed?.orders
+                    .slice()
+                    .reverse()
+                    .map((pending, index) => {
+                      const isExpanded = expandedOrders[pending?.id] || false;
+                      return (
+                        <React.Fragment key={index}>
+                          <div className="col-4 mb-4">
+                            <div className="main-container">
+                              {/* <h4>Item Status</h4> */}
+                              <div className="customer-container">
+                                <div className="order-ID">
+                                  <p>Order ID:</p>
+                                  <p>#{pending?.id}</p>
+                                </div>
+                                <div className="order-type">
+                                  <p>Order Type</p>
+                                  <p>{pending?.order_type}</p>
+                                </div>
+                                <div className="order-type">
+                                  <p>Payment Type</p>
+                                  <p>{pending?.paymentType}</p>
+                                </div>
+                                <div className="user-name">
+                                  <p>Name:</p>
+                                  <p>
+                                    {pending?.ecommerceuser?.first_name}{" "}
+                                    {pending?.ecommerceuser?.last_name}{" "}
+                                  </p>
+                                </div>
                               </div>
-                              <div className="order-type">
-                                <p>Order Type</p>
-                                <p>{pending?.order_type}</p>
-                              </div>
-                              <div className="order-type">
-                                <p>Payment Type</p>
-                                <p>{pending?.paymentType}</p>
-                              </div>
-                              <div className="user-name">
-                                <p>Name:</p>
-                                <p>
-                                  {pending?.ecommerceuser?.first_name}{" "}
-                                  {pending?.ecommerceuser?.last_name}{" "}
-                                </p>
-                              </div>
-                            </div>
-                            <div className="product-container-main">
-                              <div className="products">
-                                <h5>PRODUCTS:</h5>
-                                {pending?.sale_items?.map((order, index) => {
-                                  return (
-                                    <>
-                                      <div className="one">
-                                        <p className="productName">
-                                          {order?.product?.name}{" "}
-                                          <span>x{order?.quantity}</span>
-                                        </p>
-                                        <p className="status">
-                                          {order?.status == 0
-                                            ? "Pending"
-                                            : order?.status == 2
-                                            ? "Preparing"
-                                            : "Completed"}
-                                        </p>
-                                      </div>
-                                      {order?.sale_item_addons?.map(
-                                        (addons, index) => {
-                                          return (
-                                            <>
-                                              <div className="addons">
-                                                <div className="one-addons">
-                                                  <p>{addons?.value}</p>
-                                                </div>
-                                              </div>
-                                            </>
-                                          );
-                                        }
-                                      )}
-                                    </>
-                                  );
-                                })}
+                              <div className="product-container-main">
+                                <div className="products">
+                                  <h5>PRODUCTS:</h5>
+                                  {pending?.sale_items
+                                    ?.slice(
+                                      0,
+                                      isExpanded ? pending.sale_items.length : 2
+                                    )
+                                    .map((order, index) => {
+                                      return (
+                                        <>
+                                          <div className="one">
+                                            <p className="productName">
+                                              {order?.product?.name}{" "}
+                                              <span>x{order?.quantity}</span>
+                                            </p>
+                                            <p className="status">
+                                              {order?.status == 0
+                                                ? "Pending"
+                                                : order?.status == 2
+                                                ? "Preparing"
+                                                : "Completed"}
+                                            </p>
+                                          </div>
+                                          {order?.sale_item_addons?.map(
+                                            (addons, index) => {
+                                              return (
+                                                <>
+                                                  <div className="addons">
+                                                    <div className="one-addons">
+                                                      <p>{addons?.value}</p>
+                                                    </div>
+                                                  </div>
+                                                </>
+                                              );
+                                            }
+                                          )}
+                                        </>
+                                      );
+                                    })}
+                                </div>
+
+                                {pending?.sale_items?.length > 2 && (
+                                  <div className="viewmore-wrapper">
+                                    <button
+                                      onClick={() =>
+                                        toggleExpanded(pending?.id)
+                                      }
+                                    >
+                                      {isExpanded ? "View Less" : "View More"}
+                                      <MdExpandMore size={20} />
+                                    </button>
+                                  </div>
+                                )}
                               </div>
                             </div>
                           </div>
-                        </div>
-                      </React.Fragment>
-                    );
-                  })
+                        </React.Fragment>
+                      );
+                    })
                 ) : (
                   <p className="no-order-found">
                     No orders have been completed yet.

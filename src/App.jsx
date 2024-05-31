@@ -14,11 +14,12 @@ import pusher from "./pusherService";
 import reduxApis from "./redux/api";
 import { useDispatch, useSelector } from "react-redux";
 import { setNewOrder } from "./redux/slice/CustomerSlice";
+import Animation from "./Screens/Animation";
 
 function App() {
   const dispatch = useDispatch();
   let { user } = useSelector((store) => store?.user);
-  const { newOrder} = useSelector((store) => store.customer);
+  const { newOrder } = useSelector((store) => store.customer);
 
   console.log("useruseruser", user);
   useEffect(() => {
@@ -32,7 +33,7 @@ function App() {
 
       if (data?.data == "order") {
         dispatch(reduxApis.getCustomerData());
-        dispatch(setNewOrder( data?.id));
+        dispatch(setNewOrder(data?.id));
       }
 
       if (user?.type === "Station") {
@@ -56,20 +57,16 @@ function App() {
         <Route path="/*" element={<Login />} />
         <Route path="/customer" element={<CustomerScreen />} />
 
-
-
-        <Route element={<ProtectedRoute  coordinator/>}>
+        <Route element={<ProtectedRoute coordinator />}>
           <Route path="/coordinator" element={<CoordinatorScreen />} />
         </Route>
 
-        <Route element={<ProtectedRoute station/>}>
-        <Route path="/station" element={<StationScreen />} />
+        <Route element={<ProtectedRoute station />}>
+          <Route path="/station" element={<StationScreen />} />
         </Route>
 
-
+        <Route element={<Animation />} path="/animation" />
       </Routes>
-
-
     </>
   );
 }

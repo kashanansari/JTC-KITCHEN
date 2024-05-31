@@ -21,7 +21,7 @@ const Login = () => {
   useEffect(() => {
     if (user && user?.user?.type === "Station") {
       navigate("/station");
-    } else if (user && user?.user?.type === "Coordinator") {
+    } else {
       navigate("/coordinator");
     }
   }, [user]);
@@ -43,7 +43,7 @@ const Login = () => {
           navigate("/station");
           dispatch(setStation(user?.data?.user?.station));
         } else {
-          console.log("user?.data?.user?.store",user?.data?.user?.store)
+          console.log("user?.data?.user?.store", user?.data?.user?.store);
           dispatch(setCoordinator(user?.data?.user?.store));
           navigate("/coordinator");
         }

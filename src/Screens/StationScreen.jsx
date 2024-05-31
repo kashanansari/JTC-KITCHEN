@@ -10,11 +10,14 @@ import { messaging } from "../firebase";
 import { getMessaging, getToken } from "firebase/messaging";
 import { setStation } from "../redux/slice/stationSlice";
 import { MdExpandMore } from "react-icons/md";
+import { FaMaximize, FaMinimize } from "react-icons/fa6";
 
 const StationScreen = () => {
   const [activeFilterBtn, setActiveFilterBtn] = useState("pending");
   const [search, setSearch] = useState("all");
   const [expandedOrders, setExpandedOrders] = useState({});
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
   const { station, loading } = useSelector((store) => store.station);
   let { user } = useSelector((store) => store.user);
   const { newOrder } = useSelector((store) => store.customer);
@@ -131,20 +134,41 @@ const StationScreen = () => {
       [orderId]: !prevState[orderId],
     }));
   };
+
+  const fullScreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+      setIsFullscreen(true);
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+        setIsFullscreen(false);
+      }
+    }
+  };
   return (
     <>
       <div className="header">
         <img src="/assets/images/infyom.png" alt="logo" />
-        <button onClick={logoutHandler}>Logout</button>
+        <div style={{ display: "flex", gap: "50px", alignItems: "center" }}>
+          {isFullscreen === true ? (
+            <FaMinimize
+              onClick={() => fullScreen()}
+              style={{ cursor: "pointer" }}
+              size={30}
+            />
+          ) : (
+            <FaMaximize
+              onClick={() => fullScreen()}
+              style={{ cursor: "pointer" }}
+              size={30}
+            />
+          )}
+
+          <button onClick={logoutHandler}>Logout</button>
+        </div>
       </div>
 
-      {/* {loading ? (
-        <>
-          <div className="loaderWrapper-cart">
-            <div className="loader">LOADER</div>
-          </div>
-        </>
-      ) : ( */}
       <>
         <div className="container mt-2 mb-5" id="station">
           <div className="container-search-filter">
@@ -222,7 +246,6 @@ const StationScreen = () => {
                                       </h5>
                                       {pending?.id === newOrder && (
                                         <p className="new blink-animation">
-                                  
                                           NEW
                                         </p>
                                       )}
@@ -237,7 +260,7 @@ const StationScreen = () => {
                                       .map((order, index) => {
                                         return (
                                           <>
-                                            {console.log("ordersorders", order)}
+                                          
                                             <div className="products">
                                               <div className="one">
                                                 <p className="productName">
@@ -246,13 +269,7 @@ const StationScreen = () => {
                                                     (x{order?.quantity})
                                                   </span>
                                                 </p>
-                                                {/* <p className="status">
-                                            {pending?.status == 0
-                                              ? "(Pending)"
-                                              : pending?.status == 2
-                                              ? "(Preparing)"
-                                              : "(Completed)"}
-                                          </p> */}
+
                                                 <DropDownStatus
                                                   getOrderID={getOrderID}
                                                   orderId={order?.id}

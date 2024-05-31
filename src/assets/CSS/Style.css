@@ -231,6 +231,7 @@
   letter-spacing: 0;
   font-size: 16px;
   font-weight: bold;
+  margin: 0;
 }
 #coordinator .main-container .product-container-main .products .addons {
   display: flex;
@@ -255,6 +256,7 @@
 #coordinator .main-container .product-container-main .products .one {
   display: flex;
   justify-content: space-between;
+  gap: 20px;
 }
 #coordinator .main-container .product-container-main .products span {
   font-size: 14px;
@@ -265,11 +267,11 @@
     height: 30px;
     background-color: #e0201c;
 } */
-.product-container-main .wrapper-new-order{
+.product-container-main .wrapper-new-order {
   display: flex;
   justify-content: space-between;
 }
-.product-container-main .wrapper-new-order .new{
+.product-container-main .wrapper-new-order .new {
   color: #3e3e3e;
   font-family: Poppins, sans-serif;
   font-size: 16px;
@@ -303,6 +305,7 @@
   letter-spacing: 0;
   text-align: center;
   font-size: 16px;
+  text-transform: capitalize;
 }
 #coordinator .main-container .customer-container .order-ID p:nth-child(1) {
   color: #3e3e3e;
@@ -333,6 +336,7 @@
   letter-spacing: 0;
   text-align: center;
   font-size: 16px;
+  text-transform: capitalize;
 }
 #coordinator .main-container .status {
   text-align: center;
@@ -701,4 +705,64 @@
   letter-spacing: 0;
   line-height: 30px;
   font-weight: bold;
+}
+
+#customer .list .list-wrap .list-title {
+}
+#customer .list .list-wrap .list-title ul {
+  display: flex;
+}
+#customer .list .list-wrap .list-title li:nth-child(1) {
+  flex: 1;
+}
+#customer .list .list-wrap .list-title li:nth-child(2) {
+  flex: 2;
+}
+#customer .list .list-wrap .list-title li {
+  border: 1px solid #ccc;
+  padding: 7px;
+  font-family: "poppins", sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  background-color: #e5e5e5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#customer .list .list-wrap .list-data .parent {
+}
+#customer .list .list-wrap .list-data .parent-wrap {
+  display: flex;
+  height: 50px;
+}
+#customer .list .list-wrap .list-data .parent-wrap div{
+  border: 1px solid #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 7px;
+  font-family: "poppins", sans-serif;
+  font-size: 18px;
+}
+#customer .list .list-wrap .list-data .parent-wrap div:nth-child(1){
+  flex: 1;
+}
+#customer .list .list-wrap .list-data .parent-wrap div:nth-child(2){
+  flex: 2;
+}
+.table-animation {
+  height: 50px;
+  animation-name: tableAnimation;
+  animation-duration: 2s;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes tableAnimation {
+  0% {
+    height: 0px;
+  }
+
+  100% {
+    height: 50px;
+  }
 }
