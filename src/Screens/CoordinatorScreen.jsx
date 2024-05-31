@@ -133,6 +133,7 @@ const CoordinatorScreen = () => {
     <>
       <div className="header">
         <img src="/assets/images/infyom.png" alt="logo" />
+        <p className="station-name-heading">{user?.store?.name}</p>
         <div style={{ display: "flex", gap: "50px", alignItems: "center" }}>
           {isFullscreen === true ? (
             <FaMinimize
@@ -245,7 +246,7 @@ const CoordinatorScreen = () => {
                                     .map((order, index) => {
                                       return (
                                         <>
-                                          {console.log("order", order)}
+                                          {/* {console.log("order", order)} */}
                                           <div className="one">
                                             <p className="productName">
                                               {order?.product?.name}{" "}

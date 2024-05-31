@@ -21,7 +21,8 @@ const StationScreen = () => {
   const { station, loading } = useSelector((store) => store.station);
   let { user } = useSelector((store) => store.user);
   const { newOrder } = useSelector((store) => store.customer);
-  console.log("newOrdernewOrder", newOrder);
+  // console.log("newOrdernewOrder", newOrder);
+  console.log("user STATION SCREEN", user.station.name);
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -150,6 +151,7 @@ const StationScreen = () => {
     <>
       <div className="header">
         <img src="/assets/images/infyom.png" alt="logo" />
+        <p className="station-name-heading">{user?.station?.name}</p>
         <div style={{ display: "flex", gap: "50px", alignItems: "center" }}>
           {isFullscreen === true ? (
             <FaMinimize
@@ -168,7 +170,7 @@ const StationScreen = () => {
           <button onClick={logoutHandler}>Logout</button>
         </div>
       </div>
-
+  
       <>
         <div className="container mt-2 mb-5" id="station">
           <div className="container-search-filter">
@@ -260,7 +262,6 @@ const StationScreen = () => {
                                       .map((order, index) => {
                                         return (
                                           <>
-                                          
                                             <div className="products">
                                               <div className="one">
                                                 <p className="productName">

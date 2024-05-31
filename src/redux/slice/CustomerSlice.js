@@ -9,8 +9,16 @@ const initialState = {
   // cart: null,
   // error: null,
   customer: [],
-  newOrder : [],
+  newOrder: [
+    {
+      id: "",
+      timer: "",
+    },
+  ],
 };
+
+//MOMENT LIBRARY
+
 
 const customerSlice = createSlice({
   name: "customer",
@@ -19,30 +27,26 @@ const customerSlice = createSlice({
     setCustomer: (state, action) => {
       state.customer = action.payload;
     },
-    setNewOrder :(state,action) =>{
+    setNewOrder: (state, action) => {
       state.newOrder = action.payload;
-    }
-
+    },
   }, // You can add any synchronous actions here if needed
   extraReducers: (builder) => {
     // Handles the asynchronous action reduxApis.getAllStore
     builder
       .addCase(reduxApis.getCustomerData.pending, (state) => {
-        console.log("pendinggg call")
+        console.log("pendinggg call");
         state.loading = true;
       })
-      .addCase(
-        reduxApis.getCustomerData.fulfilled,
-        (state, action) => {
-          console.log("fulfilled call");
-          state.loading = false;
-          console.log(action?.payload?.data?.data , "REDUX PRODUCT DATA")
-          state.customer = action?.payload?.data?.data;
-        }
-      )
+      .addCase(reduxApis.getCustomerData.fulfilled, (state, action) => {
+        console.log("fulfilled call");
+        state.loading = false;
+        console.log(action?.payload?.data?.data, "REDUX PRODUCT DATA");
+        state.customer = action?.payload?.data?.data;
+      })
       .addCase(
         reduxApis.getCustomerData.rejected,
-        
+
         (state, action) => {
           console.log("rejected call");
           state.loading = false;
@@ -65,6 +69,6 @@ const customerSlice = createSlice({
     //   });
   },
 });
-export const { setCustomer,setNewOrder } = customerSlice.actions;
+export const { setCustomer, setNewOrder } = customerSlice.actions;
 
 export default customerSlice.reducer;

@@ -13,18 +13,19 @@ import { setCoordinator } from "../redux/slice/CoordinatorSlice";
 
 const Login = () => {
   let { user } = useSelector((store) => store.user);
-  // console.log("user store", user);
+  console.log("user store", user);
   const [pass, setPass] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (user && user?.user?.type === "Station") {
-      navigate("/station");
-    } else {
-      navigate("/coordinator");
-    }
-  }, [user]);
+  // useEffect(() => {
+  //   // console.log("runnnnnnnnn")
+  //   if (user && user?.user?.type === "Station") {
+  //     navigate("/station");
+  //   } else {
+  //     navigate("/coordinator");
+  //   }
+  // }, []);
 
   // LOGIN INTEGRATION
   const { mutate, isPending } = useMutation({

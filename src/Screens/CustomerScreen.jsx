@@ -76,8 +76,38 @@ const CustomerScreen = () => {
       }
     }
   };
+
+  const [isAnimatingPending, setIsAnimatingpending] = useState(false);
+  const [isAnimatingPreparing, setIsAnimatingPreparing] = useState(false);
+  const [isAnimatingCompleted, setIsAnimatingCompleted] = useState(false);
+
+  useEffect(() => {
+    if (customer?.pending?.orders?.length > 0) {
+      setIsAnimatingpending(true);
+      const timeout = setTimeout(() => setIsAnimatingpending(false), 2000);
+      return () => clearTimeout(timeout);
+    }
+  }, [customer?.pending?.orders]);
+
+  useEffect(() => {
+    if (customer?.pending?.orders?.length > 0) {
+      setIsAnimatingPreparing(true);
+      const timeout = setTimeout(() => setIsAnimatingPreparing(false), 2000);
+      return () => clearTimeout(timeout);
+    }
+  }, [customer?.preparing?.orders]);
+
+  useEffect(() => {
+    if (customer?.pending?.orders?.length > 0) {
+      setIsAnimatingCompleted(true);
+      const timeout = setTimeout(() => setIsAnimatingCompleted(false), 2000);
+      return () => clearTimeout(timeout);
+    }
+  }, [customer?.completed?.orders]);
+
+
   return (
-    < >
+    <>
       <div className="header-customer">
         <img src="/assets/images/infyom.png" alt="logo" />
         {isFullscreen === true ? (
@@ -100,112 +130,222 @@ const CustomerScreen = () => {
           <div className="col-4 ">
             <div className="container-pending">
               <p className="status-heading">Order In Pending</p>
-
-              <table>
-                <thead>
-                  <tr>
-                    <th>ORDER ID</th>
-                    <th>STATUS</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {customer?.pending?.orders?.length > 0 ? (
-                    customer?.pending?.orders.map(
-                      (orderPending, index) => (
-                        <tr key={orderPending?.id}>
-                          {console.log("orderPending", orderPending)}
-                          <td style={{ background: "transparent" }}>
-                            {orderPending?.id}
-                          </td>
-                          <td style={{ background: "transparent" }}>
-                            {orderPending?.status === 0 && <>Pending</>}
-                          </td>
-                        </tr>
-                      )
-                    )
-                  ) : (
-                    <p className="no-order-found">
-                      No orders are currently on pending.
-                    </p>
-                  )}
-                </tbody>
-              </table>
+              <div className="list">
+                <div className="list-wrap">
+                  <div className="list-title">
+                    <ul>
+                      <li>ORDER ID</li>
+                      <li>STATUS</li>
+                    </ul>
+                  </div>
+                  <div className="list-data">
+                    {customer?.pending?.orders?.length > 0 ? (
+                      customer?.pending?.orders
+                        .slice()
+                        .reverse()
+                        .map((orderPending, index) => (
+                          <>
+                            {index === 0 ? (
+                              <div
+                                className="parent "
+                                style={{ background: "",}}
+                              >
+                                <div
+                                  className={`parent-wrap  ${
+                                    isAnimatingPending ? "table-animation" : ""
+                                  }`}
+                                >
+                                  <div style={{}}>{orderPending?.id}</div>
+                                  <div
+                                    style={
+                                      {
+                                        //   flex: 2,
+                                        //   border: "1px solid #000",
+                                      }
+                                    }
+                                  >
+                                    {orderPending?.status === 0 && <>Pending</>}
+                                  </div>
+                                </div>
+                              </div>
+                            ) : (
+                              <div
+                                className="parent"
+                                style={{ height: "50px" }}
+                              >
+                                <div className="parent-wrap">
+                                  <div style={{}}>{orderPending?.id}</div>
+                                  <div style={{}}>
+                                    {orderPending?.status === 0 && <>Pending</>}
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                          </>
+                        ))
+                    ) : (
+                      <p className="no-order-found">
+                        No orders are currently on pending.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           <div className="col-4 ">
             <div className="container-preparing">
               <p className="status-heading">Order In Preparing</p>
-              
-                <table>
-                  <thead>
-                    <tr>
-                      <th>ORDER ID</th>
-                      <th>STATUS</th>
-                    </tr>
-                  </thead>
-                  <tbody>
 
-                  {customer?.preparing?.orders?.length > 0 ? (
-                    customer?.preparing?.orders.map(
-                      (orderPending, index) => (
-                        <tr key={orderPending?.id}>
-                          {console.log("orderPending", orderPending)}
-                          <td style={{ background: "transparent" }}>
-                            {orderPending?.id}
-                          </td>
-                          <td style={{ background: "transparent" }}>
-                            {orderPending?.status === 2 && <>Pending</>}
-                          </td>
-                        </tr>
-                      )
-                    )
-                  ) : (
-                    <p className="no-order-found">
-                      No orders are currently on preparing.
-                    </p>
-                  )}
-                  </tbody>
-                </table>
-           
+              <div className="list">
+                <div className="list-wrap">
+                  <div className="list-title">
+                    <ul>
+                      <li>ORDER ID</li>
+                      <li>STATUS</li>
+                    </ul>
+                  </div>
+                  <div className="list-data">
+                    {customer?.preparing?.orders?.length > 0 ? (
+                      customer?.preparing?.orders
+                        .slice()
+                        .reverse()
+                        .map((orderPending, index) => (
+                          <>
+                            {index === 0 ? (
+                              <div
+                                className="parent "
+                                style={{ background: "" ,}}
+                              >
+                                <div
+                                  className={`parent-wrap ${
+                                    isAnimatingPreparing
+                                      ? "table-animation"
+                                      : ""
+                                  }`}
+                                >
+                                  <div
+                                    style={
+                                      {
+                                        //   flex: 1,
+                                        //   border: "1px solid #000",
+                                      }
+                                    }
+                                  >
+                                    {orderPending?.id}
+                                  </div>
+                                  <div
+                                    style={
+                                      {
+                                        //   flex: 2,
+                                        //   border: "1px solid #000",
+                                      }
+                                    }
+                                  >
+                                    {orderPending?.status === 2 && <>Preparing</>}
+                                  </div>
+                                </div>
+                              </div>
+                            ) : (
+                              <div
+                                className="parent"
+                                style={{ height: "50px" }}
+                              >
+                                <div className="parent-wrap">
+                                  <div style={{}}>{orderPending?.id}</div>
+                                  <div style={{}}>
+                                    {orderPending?.status === 2 && <>Preparing</>}
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                          </>
+                        ))
+                    ) : (
+                      <p className="no-order-found">
+                        No orders are currently on Preparing.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           <div className="col-4 ">
             <div className="container-compelete">
               <p className="status-heading">Ready For Pickup</p>
-
-    
-                <table>
-                  <thead>
-                    <tr>
-                      <th>ORDER ID</th>
-                      <th>STATUS</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                  {customer?.completed?.orders?.length > 0 ? (
-                    customer?.completed?.orders.map(
-                      (orderPending, index) => (
-                        <tr key={orderPending?.id}>
-                          {/* {console.log("orderPending", orderPending)} */}
-                          <td style={{ background: "transparent" }}>
-                            {orderPending?.id}
-                          </td>
-                          <td style={{ background: "transparent" }}>
-                            {orderPending?.status === 4 && <>Completed</>}
-                          </td>
-                        </tr>
-                      )
-                    )
-                  ) : (
-                    <p className="no-order-found">
-                      No orders are currently on Completed.
-                    </p>
-                  )}
-                  </tbody>
-                </table>
-              {/* ) : (
-                <p className="no-order-found">No Order Found</p>
-              )} */}
+              <div className="list">
+                <div className="list-wrap">
+                  <div className="list-title">
+                    <ul>
+                      <li>ORDER ID</li>
+                      <li>STATUS</li>
+                    </ul>
+                  </div>
+                  <div className="list-data">
+                    {customer?.completed?.orders?.length > 0 ? (
+                      customer?.completed?.orders
+                        .slice()
+                        .reverse()
+                        .map((orderPending, index) => (
+                          <>
+                            {index === 0 ? (
+                              <div
+                                className="parent "
+                                style={{ background: "" ,color:""}}
+                              >
+                                <div
+                                  className={`parent-wrap ${
+                                    isAnimatingCompleted
+                                      ? "table-animation"
+                                      : ""
+                                  }`}
+                                >
+                                  <div
+                                    style={
+                                      {
+                                        //   flex: 1,
+                                        //   border: "1px solid #000",
+                                      }
+                                    }
+                                  >
+                                    {orderPending?.id}
+                                  </div>
+                                  <div
+                                    style={
+                                      {
+                                        //   flex: 2,
+                                        //   border: "1px solid #000",
+                                      }
+                                    }
+                                  >
+                                    {orderPending?.status === 4 && <>Completed</>}
+                                  </div>
+                                </div>
+                              </div>
+                            ) : (
+                              <div
+                                className="parent"
+                                style={{ height: "50px" }}
+                              >
+                                <div className="parent-wrap">
+                                  <div style={{}}>{orderPending?.id}</div>
+                                  <div style={{}}>
+                                    {orderPending?.status === 4 && <>Completed</>}
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                          </>
+                        ))
+                    ) : (
+                      <p className="no-order-found">
+                        No orders are currently on Completed.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
