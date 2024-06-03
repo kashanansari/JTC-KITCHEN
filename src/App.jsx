@@ -13,7 +13,7 @@ import React, { useEffect } from "react";
 import pusher from "./pusherService";
 import reduxApis from "./redux/api";
 import { useDispatch, useSelector } from "react-redux";
-import { setNewOrder } from "./redux/slice/CustomerSlice";
+import { addNewOrder, removeExpiredOrders } from "./redux/slice/CustomerSlice";
 import Animation from "./Screens/Animation";
 
 function App() {
@@ -33,7 +33,7 @@ function App() {
 
       if (data?.data == "order") {
         dispatch(reduxApis.getCustomerData());
-        dispatch(setNewOrder(data?.id));
+        dispatch(addNewOrder(data?.id));
       }
 
       if (user?.type === "Station") {
@@ -43,12 +43,18 @@ function App() {
       }
     });
 
+    const interval = setInterval(() => {
+      dispatch(removeExpiredOrders());
+    }, 60000);
+
     // Cleanup the subscription on component unmount
     return () => {
+      clearInterval(interval);
       channel.unbind_all();
       channel.unsubscribe();
     };
-  }, []);
+  }, [dispatch]);
+
   return (
     <>
       <Routes>
@@ -57,11 +63,11 @@ function App() {
         <Route path="/*" element={<Login />} />
         <Route path="/customer" element={<CustomerScreen />} />
 
-        <Route element={<ProtectedRoute coordinator />}>
+        <Route element={<ProtectedRoute coordinator={true} />}>
           <Route path="/coordinator" element={<CoordinatorScreen />} />
         </Route>
 
-        <Route element={<ProtectedRoute station />}>
+        <Route element={<ProtectedRoute station={true} />}>
           <Route path="/station" element={<StationScreen />} />
         </Route>
 

@@ -18,6 +18,8 @@ const CoordinatorScreen = () => {
   const [search, setSearch] = useState("all");
   const [expandedOrders, setExpandedOrders] = useState({});
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [loaderLogout, setLoaderLogout] = useState(false);
+
 
   let { user } = useSelector((store) => store.user);
   const navigate = useNavigate();
@@ -48,9 +50,17 @@ const CoordinatorScreen = () => {
   };
 
   const logoutHandler = async () => {
-    await apis.authLogout({ user_id: user?.id });
-    dispatch(logout());
-    navigate("/login");
+    try {
+      setLoaderLogout(true)
+      await apis.authLogout({ user_id: user?.id });
+      dispatch(logout());
+      navigate("/login");
+    } catch (error) {
+      console.error("Error logging out:", error);
+    }finally{
+      setLoaderLogout(false)
+    }
+
   };
 
   const { mutate, isPending } = useMutation({
@@ -149,7 +159,7 @@ const CoordinatorScreen = () => {
             />
           )}
 
-          <button onClick={logoutHandler}>Logout</button>
+          <button onClick={logoutHandler}>{loaderLogout ? "loading..." : "Logout"}</button>
         </div>
       </div>
 
@@ -204,6 +214,7 @@ const CoordinatorScreen = () => {
                 {coordinator?.pending?.orders.length > 0 ? (
                   coordinator?.pending?.orders
                     .slice()
+                    .sort((a, b) => a.id - b.id)
                     .reverse()
                     .map((pending, index) => {
                       const isExpanded = expandedOrders[pending?.id] || false;

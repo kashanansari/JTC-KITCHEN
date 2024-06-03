@@ -17,25 +17,20 @@ const StationScreen = () => {
   const [search, setSearch] = useState("all");
   const [expandedOrders, setExpandedOrders] = useState({});
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [loaderLogout, setLoaderLogout] = useState(false);
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const { station, loading } = useSelector((store) => store.station);
   let { user } = useSelector((store) => store.user);
-  const { newOrder } = useSelector((store) => store.customer);
-  // console.log("newOrdernewOrder", newOrder);
-  console.log("user STATION SCREEN", user.station.name);
+  const { newOrders } = useSelector((store) => store.customer);
+  console.log("newOrdernewOrder", newOrders);
 
-  const navigate = useNavigate();
-  const dispatch = useDispatch();
-  // console.log("STATION THROUGH REDUX API DATA", station);
-
-  // console.log("loadingloadingloading",loading)
+  console.log("STATION THROUGH REDUX API DATA", station);
 
   const fetchStationData = () => {
     dispatch(reduxApis.getStationData(search));
   };
-  // useEffect(() => {
-  //   fetchStationData();
-  // }, []);
 
   useEffect(() => {
     const timerId = setTimeout(() => {
@@ -66,9 +61,16 @@ const StationScreen = () => {
   };
 
   const logoutHandler = async () => {
-    await apis.authLogout({ user_id: user?.id });
-    dispatch(logout());
-    navigate("/login");
+    try {
+      setLoaderLogout(true);
+      await apis.authLogout({ user_id: user?.id });
+      dispatch(logout());
+      navigate("/login");
+    } catch (error) {
+      console.error("Error logging out:", error);
+    } finally {
+      setLoaderLogout(false);
+    }
   };
 
   const { mutate, isPending } = useMutation({
@@ -147,6 +149,7 @@ const StationScreen = () => {
       }
     }
   };
+
   return (
     <>
       <div className="header">
@@ -167,10 +170,12 @@ const StationScreen = () => {
             />
           )}
 
-          <button onClick={logoutHandler}>Logout</button>
+          <button onClick={logoutHandler}>
+            {loaderLogout ? "loading..." : "Logout"}
+          </button>
         </div>
       </div>
-  
+
       <>
         <div className="container mt-2 mb-5" id="station">
           <div className="container-search-filter">
@@ -224,6 +229,7 @@ const StationScreen = () => {
                     {station?.pending?.orders.length > 0 ? (
                       station?.pending?.orders
                         .slice()
+                        .sort((a, b) => a.id - b.id)
                         .reverse()
                         .map((pending, index) => {
                           const isExpanded =
@@ -246,12 +252,16 @@ const StationScreen = () => {
                                       <h5 className="product-head">
                                         PRODUCTS:
                                       </h5>
-                                      {pending?.id === newOrder && (
-                                        <p className="new blink-animation">
-                                          NEW
-                                        </p>
-                                      )}
+                                      {pending?.id &&
+                                        newOrders?.some(
+                                          (order) => order?.id === pending?.id
+                                        ) && (
+                                          <p className="new blink-animation">
+                                            NEW
+                                          </p>
+                                        )}
                                     </div>
+
                                     {pending?.sale_items
                                       ?.slice(
                                         0,

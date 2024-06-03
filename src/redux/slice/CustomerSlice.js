@@ -9,12 +9,8 @@ const initialState = {
   // cart: null,
   // error: null,
   customer: [],
-  newOrder: [
-    {
-      id: "",
-      timer: "",
-    },
-  ],
+  newOrders: [],
+
 };
 
 //MOMENT LIBRARY
@@ -27,19 +23,26 @@ const customerSlice = createSlice({
     setCustomer: (state, action) => {
       state.customer = action.payload;
     },
-    setNewOrder: (state, action) => {
-      state.newOrder = action.payload;
+    addNewOrder: (state, action) => {
+      if (!Array.isArray(state.newOrders)) {
+        state.newOrders = [];
+      }
+      state.newOrders.push({ id: action.payload, expiresAt: Date.now() + 300000 });
+    },
+    removeExpiredOrders: (state) => {
+      const now = Date.now();
+      state.newOrders = state.newOrders.filter(order => order.expiresAt > now);
     },
   }, // You can add any synchronous actions here if needed
   extraReducers: (builder) => {
     // Handles the asynchronous action reduxApis.getAllStore
     builder
       .addCase(reduxApis.getCustomerData.pending, (state) => {
-        console.log("pendinggg call");
+        // console.log("pendinggg call");
         state.loading = true;
       })
       .addCase(reduxApis.getCustomerData.fulfilled, (state, action) => {
-        console.log("fulfilled call");
+        // console.log("fulfilled call");
         state.loading = false;
         console.log(action?.payload?.data?.data, "REDUX PRODUCT DATA");
         state.customer = action?.payload?.data?.data;
@@ -48,7 +51,7 @@ const customerSlice = createSlice({
         reduxApis.getCustomerData.rejected,
 
         (state, action) => {
-          console.log("rejected call");
+          // console.log("rejected call");
           state.loading = false;
           state.error = action.payload;
         }
@@ -69,6 +72,6 @@ const customerSlice = createSlice({
     //   });
   },
 });
-export const { setCustomer, setNewOrder } = customerSlice.actions;
+export const { setCustomer, addNewOrder, removeExpiredOrders } = customerSlice.actions;
 
 export default customerSlice.reducer;
