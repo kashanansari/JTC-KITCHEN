@@ -154,7 +154,10 @@ const StationScreen = () => {
     <>
       <div className="header">
         <img src="/assets/images/infyom.png" alt="logo" />
-        <p className="station-name-heading">{user?.station?.name}</p>
+        <div className="coordinator-Name">
+          <p>Station:</p>
+          <p className="station-name-heading">{user?.station?.name}</p>
+        </div>
         <div style={{ display: "flex", gap: "50px", alignItems: "center" }}>
           {isFullscreen === true ? (
             <FaMinimize

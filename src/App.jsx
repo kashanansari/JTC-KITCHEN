@@ -13,7 +13,12 @@ import React, { useEffect } from "react";
 import pusher from "./pusherService";
 import reduxApis from "./redux/api";
 import { useDispatch, useSelector } from "react-redux";
-import { addNewOrder, removeExpiredOrders } from "./redux/slice/CustomerSlice";
+import {
+  addNewOrder,
+  addNewOrderStatus,
+  removeExpiredOrders,
+  removeExpiredOrdersStatus,
+} from "./redux/slice/CustomerSlice";
 import Animation from "./Screens/Animation";
 
 function App() {
@@ -35,6 +40,10 @@ function App() {
         dispatch(reduxApis.getCustomerData());
         dispatch(addNewOrder(data?.id));
       }
+      if (data?.data == "orderChangeStatus") {
+        dispatch(reduxApis.getCustomerData());
+        dispatch(addNewOrderStatus(data?.id));
+      }
 
       if (user?.type === "Station") {
         dispatch(reduxApis.getStationData("all"));
@@ -46,10 +55,14 @@ function App() {
     const interval = setInterval(() => {
       dispatch(removeExpiredOrders());
     }, 60000);
+    const intervalStatus = setInterval(() => {
+      dispatch(removeExpiredOrdersStatus());
+    }, 50000);
 
     // Cleanup the subscription on component unmount
     return () => {
       clearInterval(interval);
+      clearInterval(intervalStatus);
       channel.unbind_all();
       channel.unsubscribe();
     };

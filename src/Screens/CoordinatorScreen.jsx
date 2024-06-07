@@ -20,13 +20,15 @@ const CoordinatorScreen = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [loaderLogout, setLoaderLogout] = useState(false);
 
-
   let { user } = useSelector((store) => store.user);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { coordinator, loading } = useSelector((store) => store.coordinator);
   console.log("COORDINATOR DATA THROUGH REDUX API DATA", coordinator);
   // console.log("COORDINATOR DATA THROUGH REDUX API DATA", coordinator.completed.orders);
+  const { newOrders, newOrdersStatus } = useSelector((store) => store.customer);
+  console.log("newOrdernewOrder", newOrders);
+  console.log("newOrdersStatusnewOrdersStatus", newOrdersStatus);
 
   const fetchCoordinatorData = () => {
     dispatch(reduxApis.getCoordinatorData(search));
@@ -51,16 +53,15 @@ const CoordinatorScreen = () => {
 
   const logoutHandler = async () => {
     try {
-      setLoaderLogout(true)
+      setLoaderLogout(true);
       await apis.authLogout({ user_id: user?.id });
       dispatch(logout());
       navigate("/login");
     } catch (error) {
       console.error("Error logging out:", error);
-    }finally{
-      setLoaderLogout(false)
+    } finally {
+      setLoaderLogout(false);
     }
-
   };
 
   const { mutate, isPending } = useMutation({
@@ -143,7 +144,10 @@ const CoordinatorScreen = () => {
     <>
       <div className="header">
         <img src="/assets/images/infyom.png" alt="logo" />
-        <p className="station-name-heading">{user?.store?.name}</p>
+        <div className="coordinator-Name">
+          <p>Coordinator :</p>
+          <p className="station-name-heading">{user?.store?.name}</p>
+        </div>
         <div style={{ display: "flex", gap: "50px", alignItems: "center" }}>
           {isFullscreen === true ? (
             <FaMinimize
@@ -159,7 +163,9 @@ const CoordinatorScreen = () => {
             />
           )}
 
-          <button onClick={logoutHandler}>{loaderLogout ? "loading..." : "Logout"}</button>
+          <button onClick={logoutHandler}>
+            {loaderLogout ? "loading..." : "Logout"}
+          </button>
         </div>
       </div>
 
@@ -226,6 +232,14 @@ const CoordinatorScreen = () => {
                             <div className="main-container">
                               {/* <h4>Item Status</h4> */}
                               <div className="customer-container">
+                                <div className="wrapper-new-order">
+                                  {pending?.id &&
+                                    newOrders?.some(
+                                      (order) => order?.id === pending?.id
+                                    ) && (
+                                      <p className="new blink-animation">NEW</p>
+                                    )}
+                                </div>
                                 <div className="order-ID">
                                   <p>Order ID:</p>
                                   <p>#{pending?.id}</p>
@@ -302,7 +316,7 @@ const CoordinatorScreen = () => {
                                 )}
                               </div>
 
-                              <DropDownStatus
+                              {/* <DropDownStatus
                                 getOrderID={getOrderID}
                                 orderId={pending?.id}
                                 defaultValue={
@@ -319,7 +333,7 @@ const CoordinatorScreen = () => {
                                     ? 2
                                     : 4
                                 }
-                              />
+                              /> */}
                               {/* <div className="status">
                                 <DropdownButton
                                   id="dropdown-basic-button"
@@ -353,11 +367,21 @@ const CoordinatorScreen = () => {
                       const isExpanded = expandedOrders[pending?.id] || false;
                       return (
                         <React.Fragment key={index}>
-                          {/* {console.log("pendingCor", pending)} */}
+                          {console.log("pendingCor", pending)}
                           <div className="col-4 mb-4">
                             <div className="main-container">
                               {/* <h4>Item Status</h4> */}
                               <div className="customer-container">
+                                <div className="wrapper-new-order">
+                                  {pending?.id &&
+                                    newOrdersStatus?.some(
+                                      (order) => order?.id === pending?.id
+                                    ) && (
+                                      <p className="new blink-animation">
+                                        New Order Preparing
+                                      </p>
+                                    )}
+                                </div>
                                 <div className="order-ID">
                                   <p>Order ID:</p>
                                   <p>#{pending?.id}</p>
@@ -436,9 +460,7 @@ const CoordinatorScreen = () => {
                                 getOrderID={getOrderID}
                                 orderId={pending?.id}
                                 defaultValue={
-                                  pending?.status == 0
-                                    ? "Pending"
-                                    : pending?.status == 2
+                                  pending?.status == 2
                                     ? "Preparing"
                                     : "Completed"
                                 }
@@ -449,6 +471,7 @@ const CoordinatorScreen = () => {
                                     ? 2
                                     : 4
                                 }
+                                hidePendingOption={true}
                               />
                             </div>
                           </div>

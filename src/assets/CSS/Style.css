@@ -282,6 +282,22 @@
   padding: 0px 8px;
   border-radius: 6px;
 }
+.wrapper-new-order{
+text-align: left;
+  margin-bottom: 12px;
+}
+.wrapper-new-order .new {
+  display: inline-flex;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 29px;
+  /* font-weight: bold; */
+  padding: 0px 8px;
+  border-radius: 6px;
+}
 #coordinator .main-container .customer-container {
 }
 #coordinator .main-container .customer-container .user-name,
@@ -607,6 +623,21 @@
   width: 128px;
   cursor: pointer;
 }
+.header .coordinator-Name{
+  display: flex;
+  gap: 10px;
+}
+.header .coordinator-Name p:nth-child(1){
+  Color: #3e3e3e;
+    font-family: Poppins, sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 30px;
+    font-weight: bold;
+    text-align: center;
+    text-transform: capitalize;
+ }
 #customer {
 }
 #customer .status-heading {
@@ -772,11 +803,11 @@
 .station-name-heading{
   color: #3e3e3e;
   font-family: Poppins, sans-serif;
-  font-size: 35px;
+  font-size: 20px;
   font-weight: 600;
   letter-spacing: 0;
   line-height: 30px;
   font-weight: bold;
   text-align: center;
-  text-transform: capitalize;
+  text-transform: uppercase;
 }

@@ -10,11 +10,10 @@ const initialState = {
   // error: null,
   customer: [],
   newOrders: [],
-
+  newOrdersStatus: [],
 };
 
 //MOMENT LIBRARY
-
 
 const customerSlice = createSlice({
   name: "customer",
@@ -27,11 +26,31 @@ const customerSlice = createSlice({
       if (!Array.isArray(state.newOrders)) {
         state.newOrders = [];
       }
-      state.newOrders.push({ id: action.payload, expiresAt: Date.now() + 300000 });
+      state.newOrders.push({
+        id: action.payload,
+        expiresAt: Date.now() + 300000,
+      });
     },
     removeExpiredOrders: (state) => {
       const now = Date.now();
-      state.newOrders = state.newOrders.filter(order => order.expiresAt > now);
+      state.newOrders = state.newOrders.filter(
+        (order) => order.expiresAt > now
+      );
+    },
+    addNewOrderStatus: (state, action) => {
+      if (!Array.isArray(state.newOrdersStatus)) {
+        state.newOrdersStatus = [];
+      }
+      state.newOrdersStatus.push({
+        id: action.payload,
+        expiresAt: Date.now() + 300000,
+      });
+    },
+    removeExpiredOrdersStatus: (state) => {
+      const now = Date.now();
+      state.newOrdersStatus = state.newOrdersStatus.filter(
+        (order) => order.expiresAt > now
+      );
     },
   }, // You can add any synchronous actions here if needed
   extraReducers: (builder) => {
@@ -72,6 +91,12 @@ const customerSlice = createSlice({
     //   });
   },
 });
-export const { setCustomer, addNewOrder, removeExpiredOrders } = customerSlice.actions;
+export const {
+  setCustomer,
+  addNewOrder,
+  removeExpiredOrders,
+  addNewOrderStatus,
+  removeExpiredOrdersStatus,
+} = customerSlice.actions;
 
 export default customerSlice.reducer;

@@ -3,7 +3,8 @@ import Dropdown from "react-bootstrap/Dropdown";
 import DropdownButton from "react-bootstrap/DropdownButton";
 import Form from "react-bootstrap/Form";
 
-const DropDownStatus = ({ getOrderID, orderId, defaultValue, id }) => {
+const DropDownStatus = ({ getOrderID, orderId, defaultValue, id,hidePendingOption }) => {
+  console.log("hidePendingOption",hidePendingOption)
   // console.log("getOrderID, orderId", getOrderID, orderId);
   const [showDropDown, setShowDropDown] = useState(false);
   return (
@@ -45,7 +46,8 @@ const DropDownStatus = ({ getOrderID, orderId, defaultValue, id }) => {
           <div className="dropdownOption">
             <ul>
               {/* {id != 0 && ( */}
-                <li onClick={() => getOrderID(orderId, 0)}>Pending</li>
+              {!hidePendingOption && <li onClick={() => getOrderID(orderId, 0)}>Pending</li>}
+
               {/* )} */}
               {/* {id != 2 && ( */}
                 <li onClick={() => getOrderID(orderId, 2)}>Preparing</li>
