@@ -11,6 +11,7 @@ import { getMessaging, getToken } from "firebase/messaging";
 import { setStation } from "../redux/slice/stationSlice";
 import { MdExpandMore } from "react-icons/md";
 import { FaMaximize, FaMinimize } from "react-icons/fa6";
+import moment from "moment";
 
 const StationScreen = () => {
   const [activeFilterBtn, setActiveFilterBtn] = useState("pending");
@@ -25,6 +26,7 @@ const StationScreen = () => {
   let { user } = useSelector((store) => store.user);
   const { newOrders } = useSelector((store) => store.customer);
   console.log("newOrdernewOrder", newOrders);
+  console.log("userrrrrr", user);
 
   console.log("STATION THROUGH REDUX API DATA", station);
 
@@ -150,6 +152,10 @@ const StationScreen = () => {
     }
   };
 
+  const formattedDate = station?.pending?.orders[0].date
+    ? moment(station.pending.orders[0].date).format("MMMM Do YYYY, h:mm:ss a")
+    : "";
+
   return (
     <>
       <div className="header">
@@ -181,6 +187,12 @@ const StationScreen = () => {
 
       <>
         <div className="container mt-2 mb-5" id="station">
+          <div className="Station-person-name">
+            <h1>NAME:</h1>
+            <p>
+              {user?.user?.first_name} {user?.user?.last_name}
+            </p>
+          </div>
           <div className="container-search-filter">
             <div className="search-con">
               <input
@@ -201,7 +213,9 @@ const StationScreen = () => {
               </button>
               <button
                 className={`preparing ${
-                  activeFilterBtn === "preparing" ? "active-filter" : ""
+                  activeFilterBtn === "preparing"
+                    ? "active-filter-preparing"
+                    : ""
                 }`}
                 onClick={() => setActiveFilterBtn("preparing")}
               >
@@ -209,7 +223,9 @@ const StationScreen = () => {
               </button>
               <button
                 className={`complete ${
-                  activeFilterBtn === "completed" ? "active-filter" : ""
+                  activeFilterBtn === "completed"
+                    ? "active-filter-completed"
+                    : ""
                 }`}
                 onClick={() => setActiveFilterBtn("completed")}
               >
@@ -242,7 +258,7 @@ const StationScreen = () => {
                             <React.Fragment>
                               {/* {console.log("pendingpending", pending)} */}
                               <div className="col-4 mb-4">
-                                <div className="main-container">
+                                <div className="main-container station">
                                   <div
                                     className="orderID-con"
                                     style={{ background: "#e0201c" }}
@@ -263,6 +279,10 @@ const StationScreen = () => {
                                             NEW
                                           </p>
                                         )}
+                                    </div>
+                                    <div className="date-con">
+                                      <h1>Date:</h1>
+                                      <p>{formattedDate}</p>
                                     </div>
 
                                     {pending?.sale_items
@@ -371,6 +391,10 @@ const StationScreen = () => {
                                   </div>
                                   <div className="product-container-main">
                                     <h5 className="product-head">PRODUCTS:</h5>
+                                    <div className="date-con">
+                                      <h1>Date:</h1>
+                                      <p>{formattedDate}</p>
+                                    </div>
                                     {pending?.sale_items
                                       ?.slice(
                                         0,
@@ -482,6 +506,10 @@ const StationScreen = () => {
                                   </div>
                                   <div className="product-container-main">
                                     <h5 className="product-head">PRODUCTS:</h5>
+                                    <div className="date-con">
+                                      <h1>Date:</h1>
+                                      <p>{formattedDate}</p>
+                                    </div>
                                     {pending?.sale_items
                                       ?.slice(
                                         0,
