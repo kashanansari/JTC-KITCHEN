@@ -12,6 +12,7 @@ import { setStation } from "../redux/slice/stationSlice";
 import { MdExpandMore } from "react-icons/md";
 import { FaMaximize, FaMinimize } from "react-icons/fa6";
 import moment from "moment";
+import Countdown from 'react-countdown';  
 
 const StationScreen = () => {
   const [activeFilterBtn, setActiveFilterBtn] = useState("pending");
@@ -31,7 +32,7 @@ const StationScreen = () => {
   console.log("STATION THROUGH REDUX API DATA", station);
 
   const fetchStationData = () => {
-    dispatch(reduxApis.getStationData(search));
+    dispatch(reduxApis?.getStationData(search));
   };
 
   useEffect(() => {
@@ -152,9 +153,22 @@ const StationScreen = () => {
     }
   };
 
-  const formattedDate = station?.pending?.orders[0].date
-    ? moment(station.pending.orders[0].date).format("MMMM Do YYYY, h:mm:ss a")
+  const formattedDate = station?.pending?.orders[0]?.date
+    ? moment(station?.pending?.orders[0]?.date)?.format("MMMM Do YYYY, h:mm:ss a")
     : "";
+
+
+
+    // Renderer callback with condition
+const renderer = ({hours, minutes, seconds, completed }) => {
+  if (completed) {
+    // Render a completed state
+    return "Time Exceeded";
+  } else {
+    // Render a countdown
+    return <span>{hours}:{minutes}:{seconds}</span>;
+  }
+};
 
   return (
     <>
@@ -307,6 +321,7 @@ const StationScreen = () => {
                                                 <DropDownStatus
                                                   getOrderID={getOrderID}
                                                   orderId={order?.id}
+                                                  orderType={"pending"}
                                                   defaultValue={
                                                     order?.status == 0
                                                       ? "Pending"
@@ -370,16 +385,18 @@ const StationScreen = () => {
                 )}
                 {activeFilterBtn === "preparing" && (
                   <>
+                  {console.log(station?.preparing?.orders,"station?.preparing?station?.preparing?station?.preparing?")}
                     {station?.preparing?.orders.length > 0 ? (
                       station?.preparing?.orders
                         .slice()
                         .reverse()
                         .map((pending, index) => {
-                          const isExpanded =
-                            expandedOrders[pending?.id] || false;
+                          const isExpanded = expandedOrders[pending?.id] || false;
+                          const isBlinking = pending?.sale_items[0]?.max_time > Date.now() / 1000;
+                          console.log(Date.now(),"Date.now()")
                           return (
                             <React.Fragment key={index}>
-                              {console.log("pendingpending", pending)}
+                              {console.log("pendingpending", pending?.sale_items[0]?.max_time)}
                               <div className="col-4 mb-4">
                                 <div className="main-container">
                                   <div
@@ -390,6 +407,10 @@ const StationScreen = () => {
                                     <p>#{pending?.id}</p>
                                   </div>
                                   <div className="product-container-main">
+                                    <div className="timer" style={{...(isBlinking && { animation: "blink 1s infinite", color: "white" })}} >
+                                  {/* MakingTime: <p> <Countdown date={Date.now() + 50000} renderer={renderer}/></p> */}
+                                   <p><Countdown date={+pending?.sale_items[0]?.max_time * 1000} renderer={renderer} /></p>
+                                  </div>
                                     <h5 className="product-head">PRODUCTS:</h5>
                                     <div className="date-con">
                                       <h1>Date:</h1>
@@ -422,9 +443,12 @@ const StationScreen = () => {
                                                 ? "(Preparing)"
                                                 : "(Completed)"}
                                             </p> */}
+                                              
+
                                                 <DropDownStatus
                                                   getOrderID={getOrderID}
                                                   orderId={order?.id}
+                                                  orderType={"preparing"}
                                                   defaultValue={
                                                     order?.status == 0
                                                       ? "Pending"

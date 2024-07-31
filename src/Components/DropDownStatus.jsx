@@ -3,8 +3,8 @@ import Dropdown from "react-bootstrap/Dropdown";
 import DropdownButton from "react-bootstrap/DropdownButton";
 import Form from "react-bootstrap/Form";
 
-const DropDownStatus = ({ getOrderID, orderId, defaultValue, id,hidePendingOption }) => {
-  console.log("hidePendingOption",hidePendingOption)
+const DropDownStatus = ({ getOrderID, orderId, defaultValue, id, orderType }) => {
+  console.log("hidePendingOption", orderType)
   // console.log("getOrderID, orderId", getOrderID, orderId);
   const [showDropDown, setShowDropDown] = useState(false);
   return (
@@ -36,25 +36,22 @@ const DropDownStatus = ({ getOrderID, orderId, defaultValue, id,hidePendingOptio
         <div
           className="selectedValue"
           value={id === 0 ? 0 : id === 2 ? 2 : 4}
-          // onClick={() => getOrderID(orderId, id)}
+        // onClick={() => getOrderID(orderId, id)}
         >
           <p>
-          {defaultValue}
+            {defaultValue}
           </p>
         </div>
         {showDropDown && (
           <div className="dropdownOption">
             <ul>
-              {/* {id != 0 && ( */}
-              {!hidePendingOption && <li onClick={() => getOrderID(orderId, 0)}>Pending</li>}
 
-              {/* )} */}
-              {/* {id != 2 && ( */}
-                <li onClick={() => getOrderID(orderId, 2)}>Preparing</li>
-              {/* )} */}
-              {/* {id != 4 && ( */}
-                <li onClick={() => getOrderID(orderId, 4)}>Completed</li>
-              {/* )} */}
+              {/* {orderType == 'pending' && <li onClick={() => getOrderID(orderId, 0)}>Pending</li>} */}
+
+              {orderType == 'pending'  && <li onClick={() => getOrderID(orderId, 2)}>Preparing</li>}
+
+              {orderType == "preparing" && <li onClick={() => getOrderID(orderId, 4)}>Completed</li>}
+
             </ul>
           </div>
         )}
