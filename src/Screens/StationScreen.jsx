@@ -153,9 +153,7 @@ const StationScreen = () => {
     }
   };
 
-  const formattedDate = station?.pending?.orders[0]?.date
-    ? moment(station?.pending?.orders[0]?.date)?.format("MMMM Do YYYY, h:mm:ss a")
-    : "";
+  const formattedDate =  moment(station?.pending?.orders?.[0]?.date)?.format("MMMM Do YYYY, h:mm:ss a");
 
 
 
@@ -166,7 +164,9 @@ const renderer = ({hours, minutes, seconds, completed }) => {
     return "Time Exceeded";
   } else {
     // Render a countdown
-    return <span>{hours}:{minutes}:{seconds}</span>;
+    const formattedTime = `${String(hours).padStart(2, "0")} : ${String(minutes).padStart(2, "0")} : ${String(seconds).padStart(2, "0")}`;
+
+    return <span>{formattedTime}</span>;
   }
 };
 
@@ -312,13 +312,13 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                             <div className="products">
                                               <div className="one">
                                                 <p className="productName">
-                                                  {order?.product?.name}{" "}
+                                                  {order?.product?.name_en}{" "}
                                                   <span>
                                                     (x{order?.quantity})
                                                   </span>
                                                 </p>
-
-                                                <DropDownStatus
+                                                <button className="new-btn" onClick={()=>getOrderID(order?.id,2)}>Move Into Preparing</button>
+                                                {/* <DropDownStatus
                                                   getOrderID={getOrderID}
                                                   orderId={order?.id}
                                                   orderType={"pending"}
@@ -336,7 +336,7 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                                       ? 2
                                                       : 4
                                                   }
-                                                />
+                                                /> */}
                                               </div>
                                               {order?.sale_item_addons?.map(
                                                 (addons, index) => {
@@ -407,9 +407,10 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                     <p>#{pending?.id}</p>
                                   </div>
                                   <div className="product-container-main">
-                                    <div className="timer" style={{...(isBlinking && { animation: "blink 1s infinite", color: "white" })}} >
-                                  {/* MakingTime: <p> <Countdown date={Date.now() + 50000} renderer={renderer}/></p> */}
-                                   <p><Countdown date={+pending?.sale_items[0]?.max_time * 1000} renderer={renderer} /></p>
+                                    
+                                    <div className="timer date-con" >
+                                    <h1>Preparing Time:</h1> 
+                                   <h4 className="new-btn"><Countdown date={+pending?.sale_items[0]?.max_time * 1000} renderer={renderer} /></h4>
                                   </div>
                                     <h5 className="product-head">PRODUCTS:</h5>
                                     <div className="date-con">
@@ -431,7 +432,7 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                               {/* <h5>PRODUCTS:</h5> */}
                                               <div className="one">
                                                 <p className="productName">
-                                                  {order?.product?.name}{" "}
+                                                  {order?.product?.name_en}{" "}
                                                   <span>
                                                     x{order?.quantity}
                                                   </span>
@@ -444,8 +445,9 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                                 : "(Completed)"}
                                             </p> */}
                                               
-
-                                                <DropDownStatus
+                                              <button className="new-btn" style={{ backgroundColor:"green" }} onClick={()=>getOrderID(order?.id,4)}>Move Into Completed</button>
+                                               
+                                                {/* <DropDownStatus
                                                   getOrderID={getOrderID}
                                                   orderId={order?.id}
                                                   orderType={"preparing"}
@@ -463,7 +465,7 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                                       ? 2
                                                       : 4
                                                   }
-                                                />
+                                                /> */}
                                               </div>
                                               {order?.sale_item_addons?.map(
                                                 (addons, index) => {
@@ -549,7 +551,7 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                               {/* <h5>PRODUCTS:</h5> */}
                                               <div className="one">
                                                 <p className="productName">
-                                                  {order?.product?.name}{" "}
+                                                  {order?.product?.name_en}{" "}
                                                   <span>
                                                     x{order?.quantity}
                                                   </span>

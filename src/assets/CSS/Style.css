@@ -351,6 +351,21 @@
   border-radius: 6px;
 }
 
+
+.new-btn {
+  display: inline-flex;
+  background-color: #e0201c;
+  color: #fff  !important;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 29px;
+  /* font-weight: bold; */
+  padding: 0px 8px;
+  border-radius: 6px;
+}
+
 #coordinator .main-container .customer-container {}
 
 #coordinator .main-container .customer-container .user-name,
@@ -541,12 +556,12 @@
 }
 
 #station .main-container .product-container-main .timer {
-  display: flex;
-  justify-content: end;
+  /* display: flex;
+  justify-content: end; */
   line-height: 30px;
   font-weight: bold;
-  font-size: 20px;
-  color: #3e3e3e;
+  font-size: 25px !important;
+  color: white ;
   font-family: Poppins, sans-serif;
   border-radius: 4px;
   padding: 0px 2px;
