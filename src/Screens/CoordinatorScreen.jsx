@@ -142,11 +142,13 @@ const CoordinatorScreen = () => {
     }
   };
 
-  const formattedDate = coordinator?.pending?.orders[0].date
-    ? moment(coordinator.pending.orders[0].date).format(
-        "MMMM Do YYYY, h:mm:ss a"
-      )
-    : "";
+  // const formattedDate = coordinator?.pending?.orders?.[0].date
+  //   ? moment(coordinator?.pending?.orders?.[0]?.date).format(
+  //       "MMMM Do YYYY, h:mm:ss a"
+  //     )
+  //   : "";
+  const formattedDate = "";
+
 
   return (
     <>
@@ -188,7 +190,7 @@ const CoordinatorScreen = () => {
           <div className="search-con">
             <input
               type="search"
-              placeholder="Search"
+              placeholder="Search By Order ID"
               onChange={handleSearch}
               // defaultValue={search}
             />
@@ -295,7 +297,7 @@ const CoordinatorScreen = () => {
                                               {/* {console.log("order", order)} */}
                                               <div className="one">
                                                 <p className="productName">
-                                                  {order?.product?.name}{" "}
+                                                  {order?.product?.name_en}{" "}
                                                   <span>
                                                     x{order?.quantity}
                                                   </span>
@@ -455,7 +457,7 @@ const CoordinatorScreen = () => {
                                           <>
                                             <div className="one">
                                               <p className="productName">
-                                                {order?.product?.name}{" "}
+                                                {order?.product?.name_en}{" "}
                                                 <span>x{order?.quantity}</span>
                                               </p>
                                               <p
@@ -499,7 +501,12 @@ const CoordinatorScreen = () => {
                                     </div>
                                   )}
                                 </div>
-                                <DropDownStatus
+                                <div className="d-flex justify-content-center align-items-center">
+                                <button className="new-btn" style={{ backgroundColor:"green" }} onClick={()=>getOrderID(order?.id,4)}>Move Into Completed</button>
+
+                                </div>
+                                              
+                                {/* <DropDownStatus
                                   getOrderID={getOrderID}
                                   orderId={pending?.id}
                                   defaultValue={
@@ -515,7 +522,7 @@ const CoordinatorScreen = () => {
                                       : 4
                                   }
                                   hidePendingOption={true}
-                                />
+                                /> */}
                               </div>
                             </div>
                           </div>

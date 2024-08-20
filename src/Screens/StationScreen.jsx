@@ -211,7 +211,7 @@ const renderer = ({hours, minutes, seconds, completed }) => {
             <div className="search-con">
               <input
                 type="search"
-                placeholder="Search"
+                placeholder="Search By Order ID"
                 onChange={handleSearch}
                 // defaultValue={search}
               />
