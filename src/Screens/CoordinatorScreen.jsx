@@ -272,7 +272,7 @@ const CoordinatorScreen = () => {
                                   </div>
                                   <div className="order-type">
                                     <p>Payment Type</p>
-                                    <p>{pending?.paymentType}</p>
+                                    <p>{pending?.type}</p>
                                   </div>
                                   <div className="user-name">
                                     <p>Name:</p>
@@ -432,7 +432,7 @@ const CoordinatorScreen = () => {
                                   </div>
                                   <div className="order-type">
                                     <p>Payment Type</p>
-                                    <p>{pending?.paymentType}</p>
+                                    <p>{pending?.type}</p>
                                   </div>
                                   <div className="user-name">
                                     <p>Name:</p>
