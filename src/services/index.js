@@ -26,6 +26,9 @@ const createBackendServer = (baseURL) => {
       error.message = message ?? error.message;
       if (error?.response?.data?.errors)
         error.errors = error?.response?.data?.errors;
+      if (error?.response?.status === 401) {
+        window.location.href = "/logout";
+      }
       return Promise.reject(error);
     }
   );

@@ -76,7 +76,7 @@ const StationScreen = () => {
     }
   };
 
-  const { mutate, isPending } = useMutation({
+  const { mutate, isLoading } = useMutation({
     mutationFn: apis.orderStatusStation,
     onError: function ({ message }) {
       toast.error(message);
@@ -317,7 +317,6 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                                     (x{order?.quantity})
                                                   </span>
                                                 </p>
-                                                <button className="new-btn" onClick={()=>getOrderID(order?.id,2)}>Move Into Preparing</button>
                                                 {/* <DropDownStatus
                                                   getOrderID={getOrderID}
                                                   orderId={order?.id}
@@ -359,6 +358,11 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                         );
                                       })}
                                   </div>
+                                  <div className="d-flex justify-content-center align-items-center">
+                                  <button className="new-btn" onClick={()=>getOrderID(pending?.id,2)} disabled={isLoading}>{isLoading ? "Loading...": "Move Into Preparing" }</button>
+
+                                  </div>
+                                               
                                   {pending?.sale_items?.length > 2 && (
                                     <div className="viewmore-wrapper">
                                       <button
@@ -394,6 +398,7 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                           const isExpanded = expandedOrders[pending?.id] || false;
                           const isBlinking = pending?.sale_items[0]?.max_time > Date.now() / 1000;
                           console.log(Date.now(),"Date.now()")
+                        
                           return (
                             <React.Fragment key={index}>
                               {console.log("pendingpending", pending?.sale_items[0]?.max_time)}
@@ -410,7 +415,7 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                     
                                     <div className="timer date-con" >
                                     <h1>Preparing Time:</h1> 
-                                   <h4 className="new-btn"><Countdown date={+pending?.sale_items[0]?.max_time * 1000} renderer={renderer} /></h4>
+                                   <h4 className="new-btn"><Countdown date={  moment().add(+pending?.max_making_time, 'minutes').valueOf()} renderer={renderer} /></h4>
                                   </div>
                                     <h5 className="product-head">PRODUCTS:</h5>
                                     <div className="date-con">
@@ -445,7 +450,6 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                                 : "(Completed)"}
                                             </p> */}
                                               
-                                              <button className="new-btn" style={{ backgroundColor:"green" }} onClick={()=>getOrderID(order?.id,4)}>Move Into Completed</button>
                                                
                                                 {/* <DropDownStatus
                                                   getOrderID={getOrderID}
@@ -480,6 +484,9 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                                   );
                                                 }
                                               )}
+                                            </div>
+                                            <div className="d-flex justify-content-center align-items-center">
+                                            <button className="new-btn" style={{ backgroundColor:"green" }} onClick={()=>getOrderID(pending?.id,12)}>{isLoading?"Loading...":"Move Into Completed"}</button>
                                             </div>
                                           </>
                                         );
@@ -560,11 +567,12 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                                   className="status"
                                                   style={{ color: "#2ecc71" }}
                                                 >
-                                                  {order?.status == 0
+                                                Completed
+                                                  {/* {order?.status == 0
                                                     ? "Pending"
                                                     : order?.status == 2
                                                     ? "Preparing"
-                                                    : "Completed"}
+                                                    : "Completed"} */}
                                                 </p>
                                                 {/* <DropDownStatus
                                             getOrderID={getOrderID}

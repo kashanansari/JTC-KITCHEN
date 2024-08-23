@@ -364,6 +364,7 @@
   /* font-weight: bold; */
   padding: 0px 8px;
   border-radius: 6px;
+  margin-bottom: 10px;
 }
 
 #coordinator .main-container .customer-container {}

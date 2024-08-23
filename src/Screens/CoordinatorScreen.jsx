@@ -66,7 +66,7 @@ const CoordinatorScreen = () => {
     }
   };
 
-  const { mutate, isPending } = useMutation({
+  const { mutate, isPending ,isLoading} = useMutation({
     mutationFn: apis.orderStatusStore,
     onError: function ({ message }) {
       toast.error(message);
@@ -464,11 +464,12 @@ const CoordinatorScreen = () => {
                                                 className="status"
                                                 style={{ color: "#f39c12" }}
                                               >
-                                                {order?.status == 0
+                                               Preparing
+                                                {/* {order?.status == 0
                                                   ? "Pending"
                                                   : order?.status == 2
                                                   ? "Preparing"
-                                                  : "Completed"}
+                                                  : "Completed"} */}
                                               </p>
                                             </div>
                                             {order?.sale_item_addons?.map(
@@ -502,7 +503,7 @@ const CoordinatorScreen = () => {
                                   )}
                                 </div>
                                 <div className="d-flex justify-content-center align-items-center">
-                                <button className="new-btn" style={{ backgroundColor:"green" }} onClick={()=>getOrderID(order?.id,4)}>Move Into Completed</button>
+                                <button className="new-btn" disabled={isLoading} style={{ backgroundColor:"green" }} onClick={()=>getOrderID(order?.id,4)}>{isLoading ? "Loading...":"Move Into Completed"}</button>
 
                                 </div>
                                               
@@ -601,11 +602,12 @@ const CoordinatorScreen = () => {
                                                 className="status"
                                                 style={{ color: "#2ecc71" }}
                                               >
-                                                {order?.status == 0
+                                                {/* {order?.status == 0
                                                   ? "Pending"
                                                   : order?.status == 2
                                                   ? "Preparing"
-                                                  : "Completed"}
+                                                  : "Completed"} */}
+                                                  Completed
                                               </p>
                                             </div>
                                             {order?.sale_item_addons?.map(
