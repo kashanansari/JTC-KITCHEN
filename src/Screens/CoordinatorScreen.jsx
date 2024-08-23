@@ -503,7 +503,7 @@ const CoordinatorScreen = () => {
                                   )}
                                 </div>
                                 <div className="d-flex justify-content-center align-items-center">
-                                <button className="new-btn" disabled={isLoading} style={{ backgroundColor:"green" }} onClick={()=>getOrderID(order?.id,4)}>{isLoading ? "Loading...":"Move Into Completed"}</button>
+                                <button className="new-btn"  style={{ backgroundColor:"green" }} onClick={()=>getOrderID(pending?.id,4)}>{isLoading ? "Loading...":"Move Into Completed"}</button>
 
                                 </div>
                                               
