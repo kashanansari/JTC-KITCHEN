@@ -22,7 +22,7 @@ const CoordinatorScreen = () => {
   const [loaderLogout, setLoaderLogout] = useState(false);
 
   let { user } = useSelector((store) => store.user);
-  console.log("user coordinator",user)
+  console.log("user coordinator", user);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { coordinator, loading } = useSelector((store) => store.coordinator);
@@ -66,7 +66,7 @@ const CoordinatorScreen = () => {
     }
   };
 
-  const { mutate, isPending ,isLoading} = useMutation({
+  const { mutate, isPending, isLoading } = useMutation({
     mutationFn: apis.orderStatusStore,
     onError: function ({ message }) {
       toast.error(message);
@@ -148,7 +148,6 @@ const CoordinatorScreen = () => {
   //     )
   //   : "";
   const formattedDate = "";
-
 
   return (
     <>
@@ -462,14 +461,14 @@ const CoordinatorScreen = () => {
                                               </p>
                                               <p
                                                 className="status"
-                                                style={{ color: "#f39c12" }}
+                                                style={{ color: order?.status == 0 ? "red" : order?.status == 2 ? "#f39c12" : "green"}}
                                               >
-                                               Preparing
-                                                {/* {order?.status == 0
+                                                {/* Preparing */}
+                                                {order?.status == 0 
                                                   ? "Pending"
-                                                  : order?.status == 2
+                                                  : order?.status == 2 
                                                   ? "Preparing"
-                                                  : "Completed"} */}
+                                                  : "Completed"}
                                               </p>
                                             </div>
                                             {order?.sale_item_addons?.map(
@@ -502,11 +501,20 @@ const CoordinatorScreen = () => {
                                     </div>
                                   )}
                                 </div>
-                                <div className="d-flex justify-content-center align-items-center">
-                                <button className="new-btn"  style={{ backgroundColor:"green" }} onClick={()=>getOrderID(pending?.id,4)}>{isLoading ? "Loading...":"Move Into Completed"}</button>
+                                {pending?.order_status == 12 && (
+                                  <div className="d-flex justify-content-center align-items-center mt-3">
+                                    <button
+                                      className="new-btn"
+                                      style={{ backgroundColor: "green" }}
+                                      onClick={() => getOrderID(pending?.id, 4)}
+                                    >
+                                      {isLoading
+                                        ? "Loading..."
+                                        : "Move Into Completed"}
+                                    </button>
+                                  </div>
+                                )}
 
-                                </div>
-                                              
                                 {/* <DropDownStatus
                                   getOrderID={getOrderID}
                                   orderId={pending?.id}
@@ -607,7 +615,7 @@ const CoordinatorScreen = () => {
                                                   : order?.status == 2
                                                   ? "Preparing"
                                                   : "Completed"} */}
-                                                  Completed
+                                                Completed
                                               </p>
                                             </div>
                                             {order?.sale_item_addons?.map(

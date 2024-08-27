@@ -90,11 +90,12 @@ const StationScreen = () => {
     },
   });
 
-  const getOrderID = (orderID, status) => {
-    console.log("ORDERID, STATUS", orderID, status);
+  const getOrderID = (orderID, status , categoryId) => {
+    console.log("ORDERID, STATUS", categoryId);
     mutate({
       order_id: orderID,
       status: status,
+      product_category_id:categoryId
     });
   };
 
@@ -359,7 +360,7 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                       })}
                                   </div>
                                   <div className="d-flex justify-content-center align-items-center">
-                                  <button className="new-btn" onClick={()=>getOrderID(pending?.id,2)} disabled={isLoading}>{isLoading ? "Loading...": "Move Into Preparing" }</button>
+                                  <button className="new-btn" onClick={()=>getOrderID(pending?.id,2,pending?.sale_items?.[0]?.product_category_id)} disabled={isLoading}>{isLoading ? "Loading...": "Move Into Preparing" }</button>
 
                                   </div>
                                                
@@ -485,12 +486,14 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                                 }
                                               )}
                                             </div>
-                                            <div className="d-flex justify-content-center align-items-center">
-                                            <button className="new-btn" style={{ backgroundColor:"green" }} onClick={()=>getOrderID(pending?.id,12)}>{isLoading?"Loading...":"Move Into Completed"}</button>
-                                            </div>
+                                        
                                           </>
                                         );
                                       })}
+                                      
+                                          <div className="d-flex justify-content-center align-items-center mt-2">
+                                            <button className="new-btn" style={{ backgroundColor:"green" }} onClick={()=>getOrderID(pending?.id,12,pending?.sale_items?.[0]?.product_category_id)}>{isLoading?"Loading...":"Move Into Completed"}</button>
+                                            </div>
                                   </div>
                                   {pending?.sale_items?.length > 2 && (
                                     <div className="viewmore-wrapper">
