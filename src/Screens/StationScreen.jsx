@@ -416,7 +416,7 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                     
                                     <div className="timer date-con" >
                                     <h1>Preparing Time:</h1> 
-                                   <h4 className="new-btn"><Countdown date={  moment().add(+pending?.max_making_time, 'minutes').valueOf()} renderer={renderer} /></h4>
+                                   <h4 className="new-btn"><Countdown date={  moment().add(+pending?.time, 'minutes').valueOf()} renderer={renderer} /></h4>
                                   </div>
                                     <h5 className="product-head">PRODUCTS:</h5>
                                     <div className="date-con">
