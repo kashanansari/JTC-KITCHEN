@@ -164,7 +164,7 @@ const CustomerScreen = () => {
                                       }
                                     }
                                   >
-                                    {orderPending?.status === 0 && <>Pending</>}
+                                    { <>Pending</>}
                                   </div>
                                 </div>
                               </div>
@@ -176,7 +176,7 @@ const CustomerScreen = () => {
                                 <div className="parent-wrap">
                                   <div style={{}}>{orderPending?.id}</div>
                                   <div style={{}}>
-                                    {orderPending?.status === 0 && <>Pending</>}
+                                    {<>Pending</>}
                                   </div>
                                 </div>
                               </div>
@@ -242,7 +242,7 @@ const CustomerScreen = () => {
                                       }
                                     }
                                   >
-                                    {orderPending?.status === 2 && <>Preparing</>}
+                                    {<>Preparing</>}
                                   </div>
                                 </div>
                               </div>
@@ -254,7 +254,7 @@ const CustomerScreen = () => {
                                 <div className="parent-wrap">
                                   <div style={{}}>{orderPending?.id}</div>
                                   <div style={{}}>
-                                    {orderPending?.status === 2 && <>Preparing</>}
+                                    {<>Preparing</>}
                                   </div>
                                 </div>
                               </div>
@@ -319,7 +319,7 @@ const CustomerScreen = () => {
                                       }
                                     }
                                   >
-                                    {orderPending?.status === 4 && <>Completed</>}
+                                    {<>Completed</>}
                                   </div>
                                 </div>
                               </div>
@@ -331,7 +331,7 @@ const CustomerScreen = () => {
                                 <div className="parent-wrap">
                                   <div style={{}}>{orderPending?.id}</div>
                                   <div style={{}}>
-                                    {orderPending?.status === 4 && <>Completed</>}
+                                    {<>Completed</>}
                                   </div>
                                 </div>
                               </div>

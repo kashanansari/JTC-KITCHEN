@@ -142,12 +142,6 @@ const CoordinatorScreen = () => {
     }
   };
 
-  // const formattedDate = coordinator?.pending?.orders?.[0].date
-  //   ? moment(coordinator?.pending?.orders?.[0]?.date).format(
-  //       "MMMM Do YYYY, h:mm:ss a"
-  //     )
-  //   : "";
-  const formattedDate = "";
 
   return (
     <>
@@ -263,7 +257,9 @@ const CoordinatorScreen = () => {
                                 <div className="bottom">
                                   <div className="date-con">
                                     <h1>Date:</h1>
-                                    <p>{formattedDate}</p>
+                                    <p>{moment(pending?.created_at).format(
+        "MMMM Do YYYY, h:mm:ss a"
+      )}</p>
                                   </div>
                                   <div className="order-type">
                                     <p>Order Type</p>
@@ -422,7 +418,9 @@ const CoordinatorScreen = () => {
                               <div className="bottom">
                                 <div className="date-con">
                                   <h1>Date:</h1>
-                                  <p>{formattedDate}</p>
+                                  <p>{moment(pending?.created_at).format(
+        "MMMM Do YYYY, h:mm:ss a"
+      )}</p>
                                 </div>
                                 <div className="customer-container">
                                   <div className="order-type">
@@ -471,6 +469,34 @@ const CoordinatorScreen = () => {
                                                   : "Completed"}
                                               </p>
                                             </div>
+                                            {
+                                              order?.product_variation
+                                              &&<>
+                                                 <p className="addons">
+                                                  <span>
+                                                   Variation
+                                                  </span>
+                                                </p>
+                                                <div className="addons">
+                                               <p className="one-addons">
+                                               <span>
+                                                 <p>{order?.product_variation}</p>
+                                               </span>
+                                             </p>
+                                                </div>
+                                             </>
+                                              }
+                                              {
+                                              order?.sale_item_addons?.length > 0
+                                              &&
+                                                 <p className="addons">
+                                                  <span className="one-addons"> 
+                                                    Addons
+                                                    
+                                                  </span>
+                                                </p>
+                                              
+                                              }
                                             {order?.sale_item_addons?.map(
                                               (addons, index) => {
                                                 return (
@@ -569,7 +595,9 @@ const CoordinatorScreen = () => {
                               <div className="bottom">
                                 <div className="date-con">
                                   <h1>Date:</h1>
-                                  <p>{formattedDate}</p>
+                                  <p>{moment(pending?.created_at).format(
+        "MMMM Do YYYY, h:mm:ss a"
+      )}</p>
                                 </div>
                                 <div className="customer-container">
                                   <div className="order-type">
@@ -603,7 +631,7 @@ const CoordinatorScreen = () => {
                                           <>
                                             <div className="one">
                                               <p className="productName">
-                                                {order?.product?.name}{" "}
+                                                {order?.product?.name_en}{" "}
                                                 <span>x{order?.quantity}</span>
                                               </p>
                                               <p
@@ -618,6 +646,34 @@ const CoordinatorScreen = () => {
                                                 Completed
                                               </p>
                                             </div>
+                                            {
+                                              order?.product_variation
+                                              &&<>
+                                                 <p className="addons">
+                                                  <span>
+                                                   Variation
+                                                  </span>
+                                                </p>
+                                                <div className="addons">
+                                               <p className="one-addons">
+                                               <span>
+                                                 <p>{order?.product_variation}</p>
+                                               </span>
+                                             </p>
+                                                </div>
+                                             </>
+                                              }
+                                              {
+                                              order?.sale_item_addons?.length > 0
+                                              &&
+                                                 <p className="addons">
+                                                  <span className="one-addons"> 
+                                                    Addons
+                                                    
+                                                  </span>
+                                                </p>
+                                              
+                                              }
                                             {order?.sale_item_addons?.map(
                                               (addons, index) => {
                                                 return (

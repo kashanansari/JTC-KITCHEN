@@ -154,9 +154,6 @@ const StationScreen = () => {
     }
   };
 
-  const formattedDate =  moment(station?.pending?.orders?.[0]?.date)?.format("MMMM Do YYYY, h:mm:ss a");
-
-
 
     // Renderer callback with condition
 const renderer = ({hours, minutes, seconds, completed }) => {
@@ -297,14 +294,14 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                     </div>
                                     <div className="date-con">
                                       <h1>Date:</h1>
-                                      <p>{formattedDate}</p>
+                                      <p>{moment(pending?.created_at)?.format("MMMM Do YYYY, h:mm:ss a")}</p>
                                     </div>
 
                                     {pending?.sale_items
                                       ?.slice(
                                         0,
                                         isExpanded
-                                          ? pending.sale_items.length
+                                          ? pending?.sale_items?.length
                                           : 2
                                       )
                                       .map((order, index) => {
@@ -317,7 +314,9 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                                   <span>
                                                     (x{order?.quantity})
                                                   </span>
+                                                  
                                                 </p>
+                                               
                                                 {/* <DropDownStatus
                                                   getOrderID={getOrderID}
                                                   orderId={order?.id}
@@ -338,6 +337,34 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                                   }
                                                 /> */}
                                               </div>
+                                              {
+                                              order?.product_variation
+                                              &&<>
+                                                 <p className="addons">
+                                                  <span>
+                                                   Variation
+                                                  </span>
+                                                </p>
+                                                <div className="addons">
+                                               <p className="one-addons">
+                                               <span>
+                                                 <p>{order?.product_variation}</p>
+                                               </span>
+                                             </p>
+                                                </div>
+                                             </>
+                                              }
+                                              {
+                                              order?.sale_item_addons?.length > 0
+                                              &&
+                                                 <p className="addons">
+                                                  <span className="one-addons"> 
+                                                    Addons
+                                                    
+                                                  </span>
+                                                </p>
+                                              
+                                              }
                                               {order?.sale_item_addons?.map(
                                                 (addons, index) => {
                                                   return (
@@ -398,8 +425,9 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                         .map((pending, index) => {
                           const isExpanded = expandedOrders[pending?.id] || false;
                           const isBlinking = pending?.sale_items[0]?.max_time > Date.now() / 1000;
-                          console.log(Date.now(),"Date.now()")
-                        
+                       
+                          const endTime = moment(pending.start_making_time, "h:mm:ss A");
+                         const remainingTime = endTime.add(pending.time, 'minutes');
                           return (
                             <React.Fragment key={index}>
                               {console.log("pendingpending", pending?.sale_items[0]?.max_time)}
@@ -416,12 +444,14 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                     
                                     <div className="timer date-con" >
                                     <h1>Preparing Time:</h1> 
-                                   <h4 className="new-btn"><Countdown date={  moment().add(+pending?.time, 'minutes').valueOf()} renderer={renderer} /></h4>
+                                   <h4 className="new-btn"><Countdown date={remainingTime} renderer={renderer} /></h4>
                                   </div>
                                     <h5 className="product-head">PRODUCTS:</h5>
                                     <div className="date-con">
                                       <h1>Date:</h1>
-                                      <p>{formattedDate}</p>
+                                      <p>{moment(pending?.created_at).format(
+        "MMMM Do YYYY, h:mm:ss a"
+      )}</p>
                                     </div>
                                     {pending?.sale_items
                                       ?.slice(
@@ -472,6 +502,35 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                                   }
                                                 /> */}
                                               </div>
+                                              {
+                                              order?.product_variation
+                                              &&<>
+                                                 <p className="addons">
+                                                  <span>
+                                                   Variation
+                                                  </span>
+                                                </p>
+                                                <div className="addons">
+                                               <p className="one-addons">
+                                               <span>
+                                                 <p>{order?.product_variation}</p>
+                                               </span>
+                                             </p>
+                                                </div>
+                                             </>
+                                              }
+                                              {
+                                              order?.sale_item_addons?.length > 0
+                                              &&
+                                                 <p className="addons">
+                                                  <span className="one-addons"> 
+                                                    Addons
+                                                    
+                                                  </span>
+                                                </p>
+                                              
+                                              }
+
                                               {order?.sale_item_addons?.map(
                                                 (addons, index) => {
                                                   return (
@@ -544,7 +603,9 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                     <h5 className="product-head">PRODUCTS:</h5>
                                     <div className="date-con">
                                       <h1>Date:</h1>
-                                      <p>{formattedDate}</p>
+                                      <p>{moment(pending?.created_at).format(
+        "MMMM Do YYYY, h:mm:ss a"
+      )}</p>
                                     </div>
                                     {pending?.sale_items
                                       ?.slice(
@@ -582,6 +643,35 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                             orderId={order?.id}
                                           /> */}
                                               </div>
+                                              {
+                                              order?.product_variation
+                                              &&<>
+                                                 <p className="addons">
+                                                  <span>
+                                                   Variation
+                                                  </span>
+                                                </p>
+                                                <div className="addons">
+                                               <p className="one-addons">
+                                               <span>
+                                                 <p>{order?.product_variation}</p>
+                                               </span>
+                                             </p>
+                                                </div>
+                                             </>
+                                              }
+                                              {
+                                              order?.sale_item_addons?.length > 0
+                                              &&
+                                                 <p className="addons">
+                                                  <span className="one-addons"> 
+                                                    Addons
+                                                    
+                                                  </span>
+                                                </p>
+                                              
+                                              }
+
                                               {order?.sale_item_addons?.map(
                                                 (addons, index) => {
                                                   return (
