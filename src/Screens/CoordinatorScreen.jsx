@@ -263,7 +263,8 @@ const CoordinatorScreen = () => {
                                   </div>
                                   <div className="order-type">
                                     <p>Order Type</p>
-                                    <p>{pending?.order_type}</p>
+                                    <p>{pending?.order_type == "curve_side" ? "Curbside":pending?.order_type}</p>
+                                 
                                   </div>
                                   <div className="order-type">
                                     <p>Payment Type</p>
@@ -425,7 +426,8 @@ const CoordinatorScreen = () => {
                                 <div className="customer-container">
                                   <div className="order-type">
                                     <p>Order Type</p>
-                                    <p>{pending?.order_type}</p>
+                                    <p>{pending?.order_type == "curve_side" ? "Curbside":pending?.order_type}</p>
+                                 
                                   </div>
                                   <div className="order-type">
                                     <p>Payment Type</p>
@@ -531,10 +533,11 @@ const CoordinatorScreen = () => {
                                   <div className="d-flex justify-content-center align-items-center mt-3">
                                     <button
                                       className="new-btn"
+                                      disabled={isLoading || isPending}
                                       style={{ backgroundColor: "green" }}
                                       onClick={() => getOrderID(pending?.id, 4)}
                                     >
-                                      {isLoading
+                                      {isLoading || isPending
                                         ? "Loading..."
                                         : "Move Into Completed"}
                                     </button>
@@ -602,7 +605,7 @@ const CoordinatorScreen = () => {
                                 <div className="customer-container">
                                   <div className="order-type">
                                     <p>Order Type</p>
-                                    <p>{pending?.order_type}</p>
+                                    <p>{pending?.order_type == "curve_side" ? "Curbside":pending?.order_type}</p>
                                   </div>
                                   <div className="order-type">
                                     <p>Payment Type</p>

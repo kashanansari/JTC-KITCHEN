@@ -76,7 +76,7 @@ const StationScreen = () => {
     }
   };
 
-  const { mutate, isLoading } = useMutation({
+  const { mutate, isLoading,isPending } = useMutation({
     mutationFn: apis.orderStatusStation,
     onError: function ({ message }) {
       toast.error(message);
@@ -387,7 +387,7 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                       })}
                                   </div>
                                   <div className="d-flex justify-content-center align-items-center">
-                                  <button className="new-btn" onClick={()=>getOrderID(pending?.id,2,pending?.sale_items?.[0]?.product_category_id)} disabled={isLoading}>{isLoading ? "Loading...": "Move Into Preparing" }</button>
+                                  <button className="new-btn" onClick={()=>getOrderID(pending?.id,2,pending?.sale_items?.[0]?.product_category_id)} disabled={isLoading || isPending}>{isLoading || isPending ? "Loading...": "Move Into Preparing" }</button>
 
                                   </div>
                                                
@@ -551,7 +551,7 @@ const renderer = ({hours, minutes, seconds, completed }) => {
                                       })}
                                       
                                           <div className="d-flex justify-content-center align-items-center mt-2">
-                                            <button className="new-btn" style={{ backgroundColor:"green" }} onClick={()=>getOrderID(pending?.id,12,pending?.sale_items?.[0]?.product_category_id)}>{isLoading?"Loading...":"Move Into Completed"}</button>
+                                            <button className="new-btn" style={{ backgroundColor:"green" }} onClick={()=>getOrderID(pending?.id,12,pending?.sale_items?.[0]?.product_category_id)} disabled={isLoading || isPending }>{isLoading || isPending?"Loading...":"Move Into Completed"}</button>
                                             </div>
                                   </div>
                                   {pending?.sale_items?.length > 2 && (
